@@ -77,14 +77,49 @@
       word-wrap: break-word !important;
       overflow-wrap: break-word !important;
       word-break: break-word !important;
+      border-right: 1px solid #e2e8f0;
+    }
+    #master-table-thead th {
+      border-right: 1px solid #cbd5e1;
     }
 
-    /* STRICT 5 STICKY LOCKED COLUMNS */
-    .sticky-col-0 { position: sticky; left: 0px; z-index: 25; background-color: #ffffff; width: 100px; min-width: 100px; }
-    .sticky-col-1 { position: sticky; left: 100px; z-index: 25; background-color: #ffffff; width: 85px; min-width: 85px; }
-    .sticky-col-2 { position: sticky; left: 185px; z-index: 25; background-color: #ffffff; width: 190px; min-width: 190px; }
-    .sticky-col-3 { position: sticky; left: 375px; z-index: 25; background-color: #ffffff; width: 110px; min-width: 110px; }
-    .sticky-col-4 { position: sticky; left: 485px; z-index: 25; background-color: #ffffff; width: 110px; min-width: 110px; border-right: 2px solid #cbd5e1; }
+    /* STRICT STICKY LOCKED COLUMNS */
+    .sticky-col-0 { position: sticky; left: 0px; z-index: 25; background-color: #ffffff !important; width: 78px; min-width: 78px; border-right: none !important; }
+    .sticky-col-1 { position: sticky; left: 78px; z-index: 25; background-color: #ffffff !important; width: 70px; min-width: 70px; border-right: none !important; }
+    .sticky-col-2 { position: sticky; left: 148px; z-index: 25; background-color: #ffffff !important; width: 145px; min-width: 145px; border-right: none !important; }
+    .sticky-col-3 { position: sticky; left: 293px; z-index: 25; background-color: #ffffff !important; width: 75px; min-width: 75px; border-right: none !important; }
+    .sticky-col-4 { position: sticky; left: 368px; z-index: 25; background-color: #ffffff !important; width: 75px; min-width: 75px; border-right: 2px solid #cbd5e1 !important; }
+    #master-table-thead th.sticky-col-0,
+    #master-table-thead th.sticky-col-1,
+    #master-table-thead th.sticky-col-2,
+    #master-table-thead th.sticky-col-3,
+    #master-table-thead th.sticky-col-4 {
+      background-color: #f1f5f9 !important;
+      z-index: 35 !important;
+    }
+    .sticky-col-1 select {
+      appearance: none;
+      -webkit-appearance: none;
+      text-align: center;
+      padding-left: 2px !important;
+      padding-right: 2px !important;
+    }
+
+    @media (max-width: 767px) {
+      .sticky-col-0 { width: 56px; min-width: 56px; }
+      .sticky-col-1 { left: 56px; width: 52px; min-width: 52px; }
+      .sticky-col-2 { left: 108px; width: 105px; min-width: 105px; border-right: 2px solid #cbd5e1; }
+      .sticky-col-3, .sticky-col-4 { position: static; width: 65px; min-width: 65px; border-right: 1px solid #e2e8f0; }
+      .master-table-cell, #master-table-thead th {
+        padding: 3px 4px !important;
+        font-size: 9px !important;
+        line-height: 1.2 !important;
+      }
+      .master-table-cell input, .master-table-cell select, .master-table-cell textarea {
+        font-size: 9px !important;
+        line-height: 1.2 !important;
+      }
+    }
 
     /* Alternating backgrounds for frozen columns */
     tr:nth-child(even) .sticky-col-0,
@@ -116,34 +151,38 @@
 <body class="bg-gradient-to-br from-slate-50 via-sky-50 to-indigo-50 min-h-screen font-sans text-slate-800 antialiased flex flex-col">
 
   <!-- MAIN HEADER / NAVBAR -->
-  <header class="glass-nav sticky top-0 z-40 px-4 py-2.5 flex items-center justify-between shadow-sm">
-    <div class="flex items-center space-x-3">
+  <header class="glass-nav sticky top-0 z-40 px-2 md:px-4 py-2 md:py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+    <div class="flex items-center space-x-2 md:space-x-3">
       <!-- Logo ABA Mặc định theo logoABA.png với Fallback -->
-      <div class="flex items-center space-x-2.5">
-        <div class="relative w-10 h-10 rounded-xl overflow-hidden shadow-md flex items-center justify-center bg-gradient-to-tr from-sky-500 to-indigo-600 text-white font-black text-lg">
+      <div class="flex items-center space-x-2">
+        <div class="relative w-8 h-8 md:w-10 md:h-10 rounded-xl overflow-hidden shadow-md flex items-center justify-center bg-gradient-to-tr from-sky-500 to-indigo-600 text-white font-black text-sm md:text-lg">
           <img src="logoABA.png" alt="Logo ABA" class="w-full h-full object-contain bg-white" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-          <span class="hidden items-center justify-center w-full h-full font-extrabold text-sm tracking-wider">ABA</span>
+          <span class="hidden items-center justify-center w-full h-full font-extrabold text-xs md:text-sm tracking-wider">ABA</span>
         </div>
         <div>
-          <h1 class="font-extrabold text-base text-slate-800 leading-tight">Hệ Thống Sự Kiện ABA</h1>
-          <p class="text-[11px] text-slate-500 font-medium">Quản lý & Đặt Lịch Trường Học</p>
+          <h1 class="font-extrabold text-xs md:text-base text-slate-800 leading-tight whitespace-nowrap">TRUNG TÂM ABA</h1>
+          <p class="hidden md:block text-[11px] text-slate-500 font-medium">Quản lý Lịch Trường Học</p>
         </div>
       </div>
     </div>
 
     <!-- Navigation Tabs -->
-    <nav class="flex items-center bg-slate-100 p-1 rounded-xl shadow-inner border border-slate-200">
-      <button id="tab-master-btn" onclick="requestTabSwitch('master')" class="px-4 py-2 text-xs font-bold rounded-lg transition-all duration-200 text-sky-700 bg-white shadow-sm flex items-center gap-2">
+    <nav class="flex items-center justify-between md:justify-start w-full md:w-auto bg-slate-100 p-1 rounded-xl shadow-inner border border-slate-200 order-3 md:order-2">
+      <button id="tab-master-btn" onclick="requestTabSwitch('master')" class="flex-1 md:flex-none justify-center px-2 md:px-4 py-1.5 md:py-2 text-[11px] md:text-xs font-bold rounded-lg transition-all duration-200 text-sky-700 bg-white shadow-sm flex items-center gap-1 md:gap-2 whitespace-nowrap">
         <i class="fa-solid fa-pen-to-square"></i>
-        <span>Lịch Tổng Hợp</span>
+        <span>Tổng Hợp</span>
       </button>
-      <button id="tab-quick-btn" onclick="requestTabSwitch('quick')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 rounded-lg transition-all duration-200 flex items-center gap-2">
+      <button id="tab-quick-btn" onclick="requestTabSwitch('quick')" class="flex-1 md:flex-none justify-center px-2 md:px-4 py-1.5 md:py-2 text-[11px] md:text-xs font-semibold text-slate-600 hover:text-slate-900 rounded-lg transition-all duration-200 flex items-center gap-1 md:gap-2 whitespace-nowrap">
         <i class="fa-solid fa-calendar-days"></i>
-        <span>Đặt Lịch Nhanh</span>
+        <span>Lịch</span>
       </button>
-      <button id="tab-schools-btn" onclick="requestTabSwitch('schools')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 rounded-lg transition-all duration-200 flex items-center gap-2">
+      <button id="tab-schools-btn" onclick="requestTabSwitch('schools')" class="flex-1 md:flex-none justify-center px-1.5 md:px-4 py-1.5 md:py-2 text-[10px] md:text-xs font-semibold text-slate-600 hover:text-slate-900 rounded-lg transition-all duration-200 flex items-center gap-1 md:gap-2 whitespace-nowrap">
         <i class="fa-solid fa-school"></i>
-        <span>Danh Sách Trường</span>
+        <span>DS Trường</span>
+      </button>
+      <button id="tab-survey-btn" onclick="requestTabSwitch('survey')" class="flex-1 md:flex-none justify-center px-1.5 md:px-4 py-1.5 md:py-2 text-[10px] md:text-xs font-semibold text-slate-600 hover:text-slate-900 rounded-lg transition-all duration-200 flex items-center gap-1 md:gap-2 whitespace-nowrap">
+        <i class="fa-solid fa-clipboard-list"></i>
+        <span>Khảo Sát</span>
       </button>
     </nav>
 
@@ -161,59 +200,61 @@
   </header>
 
   <!-- APP CONTENT CONTAINER -->
-  <main class="flex-1 p-4 md:p-6 max-w-[1920px] w-full mx-auto space-y-5">
+  <main class="flex-1 p-1.5 md:p-6 max-w-[1920px] w-full mx-auto space-y-2 md:space-y-5">
 
     <!-- ==================== VIEW 1: LỊCH TỔNG HỢP (MASTER SCHEDULE) ==================== -->
-    <section id="view-master" class="space-y-4">
-      <div class="glass-card rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-4">
+    <section id="view-master" class="space-y-2 md:space-y-4">
+      <div class="glass-card rounded-2xl p-2 md:p-3.5 flex flex-wrap items-center justify-between gap-2 md:gap-4">
         <!-- Left Controls: Event Type Switcher & Table Actions (Undo / Save) -->
-        <div class="flex items-center gap-3 flex-wrap">
-          <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
-            <button id="btn-type-sukien" onclick="setMasterEventType('Sự kiện')" class="px-4 py-1.5 rounded-lg text-xs font-extrabold bg-white text-sky-700 shadow-sm transition-all">
+        <div class="flex items-center gap-1.5 md:gap-3 w-full md:w-auto justify-between md:justify-start">
+          <div class="flex items-center bg-slate-100 p-0.5 md:p-1 rounded-xl border border-slate-200">
+            <button id="btn-type-sukien" onclick="setMasterEventType('Sự kiện')" class="px-2.5 md:px-4 py-1.5 rounded-lg text-[11px] md:text-xs font-extrabold bg-white text-sky-700 shadow-sm transition-all whitespace-nowrap">
               <i class="fa-solid fa-sparkles mr-1"></i> Sự Kiện
             </button>
-            <button id="btn-type-dangoai" onclick="setMasterEventType('Dã ngoại')" class="px-4 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 hover:text-slate-800 transition-all">
+            <button id="btn-type-dangoai" onclick="setMasterEventType('Dã ngoại')" class="px-2.5 md:px-4 py-1.5 rounded-lg text-[11px] md:text-xs font-extrabold text-slate-600 hover:text-slate-800 transition-all whitespace-nowrap">
               <i class="fa-solid fa-compass mr-1"></i> Dã Ngoại
             </button>
           </div>
 
           <!-- Undo, Redo & Master Save Controls -->
-          <div class="flex items-center gap-2 border-l border-slate-300 pl-3">
-            <button id="btn-master-undo" onclick="performUndo()" disabled title="Hoàn tác (Ctrl + Z)" class="px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5 transition">
-              <i class="fa-solid fa-rotate-left text-sky-600"></i>
-              <span>Undo</span>
-            </button>
+          <div class="flex items-center gap-1.5 md:gap-2 border-l border-slate-300 pl-1.5 md:pl-3">
+            <div class="flex flex-col md:flex-row gap-0.5 md:gap-2">
+              <button id="btn-master-undo" onclick="performUndo()" disabled title="Hoàn tác (Ctrl + Z)" class="px-2 md:px-3 py-0.5 md:py-1.5 bg-white border border-slate-200 rounded-lg md:rounded-xl text-[10px] md:text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 transition leading-tight">
+                <i class="fa-solid fa-rotate-left text-sky-600"></i>
+                <span>Undo</span>
+              </button>
 
-            <button id="btn-master-redo" onclick="performRedo()" disabled title="Làm lại (Ctrl + Y)" class="px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5 transition">
-              <i class="fa-solid fa-rotate-right text-sky-600"></i>
-              <span>Redo</span>
-            </button>
+              <button id="btn-master-redo" onclick="performRedo()" disabled title="Làm lại (Ctrl + Y)" class="px-2 md:px-3 py-0.5 md:py-1.5 bg-white border border-slate-200 rounded-lg md:rounded-xl text-[10px] md:text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 transition leading-tight">
+                <i class="fa-solid fa-rotate-right text-sky-600"></i>
+                <span>Redo</span>
+              </button>
+            </div>
 
-            <button id="btn-master-save" onclick="saveMasterChanges()" class="hidden px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-md animate-bounce flex items-center gap-1.5 transition">
+            <button id="btn-master-save" onclick="saveMasterChanges()" class="hidden px-2.5 md:px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-[11px] md:text-xs font-bold shadow-md animate-bounce flex items-center gap-1 transition whitespace-nowrap">
               <i class="fa-solid fa-floppy-disk"></i>
-              <span>Lưu Thay Đổi</span>
+              <span>Lưu</span>
             </button>
           </div>
         </div>
 
         <!-- Column Visibility Filter -->
-        <div class="flex items-center gap-2 overflow-x-auto py-1">
-          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Hiển thị cột:</span>
-          <div class="flex gap-1.5 bg-slate-100 p-1 rounded-xl">
-            <button onclick="setMasterColFilter('all')" id="col-filter-all" class="col-filter-btn px-3 py-1 text-xs font-bold rounded-lg bg-sky-600 text-white shadow-sm">Tất cả</button>
-            <button onclick="setMasterColFilter('book')" id="col-filter-book" class="col-filter-btn px-3 py-1 text-xs font-medium rounded-lg text-slate-600 hover:bg-white">Book dịch vụ</button>
-            <button onclick="setMasterColFilter('hr')" id="col-filter-hr" class="col-filter-btn px-3 py-1 text-xs font-medium rounded-lg text-slate-600 hover:bg-white">Nhân sự</button>
-            <button onclick="setMasterColFilter('setup')" id="col-filter-setup" class="col-filter-btn px-3 py-1 text-xs font-medium rounded-lg text-slate-600 hover:bg-white">Setup</button>
-            <button onclick="setMasterColFilter('design')" id="col-filter-design" class="col-filter-btn px-3 py-1 text-xs font-medium rounded-lg text-slate-600 hover:bg-white">Thiết kế</button>
+        <div class="flex items-center gap-1.5 md:gap-2 overflow-x-auto py-0.5 w-full md:w-auto">
+          <span class="text-[10px] md:text-xs font-bold text-slate-500 uppercase tracking-wider whitespace-nowrap">Hiển thị:</span>
+          <div class="flex gap-1 md:gap-1.5 bg-slate-100 p-0.5 md:p-1 rounded-xl flex-nowrap">
+            <button onclick="setMasterColFilter('all')" id="col-filter-all" class="col-filter-btn px-2 md:px-3 py-1 text-[10px] md:text-xs font-bold rounded-lg bg-sky-600 text-white shadow-sm whitespace-nowrap">Tất cả</button>
+            <button onclick="setMasterColFilter('book')" id="col-filter-book" class="col-filter-btn px-2 md:px-3 py-1 text-[10px] md:text-xs font-medium rounded-lg text-slate-600 hover:bg-white whitespace-nowrap">Dịch vụ</button>
+            <button onclick="setMasterColFilter('hr')" id="col-filter-hr" class="col-filter-btn px-2 md:px-3 py-1 text-[10px] md:text-xs font-medium rounded-lg text-slate-600 hover:bg-white whitespace-nowrap">Nhân sự</button>
+            <button onclick="setMasterColFilter('setup')" id="col-filter-setup" class="col-filter-btn px-2 md:px-3 py-1 text-[10px] md:text-xs font-medium rounded-lg text-slate-600 hover:bg-white whitespace-nowrap">Setup</button>
+            <button onclick="setMasterColFilter('design')" id="col-filter-design" class="col-filter-btn px-2 md:px-3 py-1 text-[10px] md:text-xs font-medium rounded-lg text-slate-600 hover:bg-white whitespace-nowrap">Thiết kế</button>
           </div>
         </div>
       </div>
 
       <!-- MASTER TABLE CONTAINER WITH NESTED MULTI-LEVEL HEADERS & AUTO WORD WRAP -->
-      <div class="glass-card rounded-2xl overflow-hidden shadow-xl border border-slate-200">
-        <div class="overflow-x-auto max-h-[calc(100vh-220px)] relative">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead class="sticky-header text-slate-700 uppercase tracking-wider text-[11px] font-extrabold shadow-sm" id="master-table-thead">
+      <div class="glass-card -mx-1.5 md:mx-0 rounded-none md:rounded-2xl overflow-hidden shadow-xl border border-slate-200">
+        <div id="master-table-scroll" class="overflow-x-auto max-h-[calc(100vh-190px)] md:max-h-[calc(100vh-220px)] relative">
+          <table id="master-table-el" class="w-full text-left border-collapse text-[9px] md:text-xs" style="zoom: 1;">
+            <thead class="sticky-header text-slate-700 uppercase tracking-wider text-[9px] md:text-[11px] font-extrabold shadow-sm" id="master-table-thead">
               <!-- Rendered via JS with 2-tier multi-level headers -->
             </thead>
             <tbody id="master-table-body" class="divide-y divide-slate-100 bg-white">
@@ -221,6 +262,17 @@
             </tbody>
           </table>
         </div>
+      </div>
+
+      <!-- FLOATING TABLE ZOOM CONTROLS (BOTTOM RIGHT) -->
+      <div class="fixed bottom-4 right-4 z-40 flex items-center gap-1 bg-white/95 backdrop-blur-md border border-slate-200 shadow-lg rounded-full px-2.5 py-1 text-xs">
+        <button type="button" onclick="adjustMasterZoom(-0.1)" title="Thu nhỏ bảng" class="w-6 h-6 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-700 font-bold">
+          <i class="fa-solid fa-minus text-[10px]"></i>
+        </button>
+        <button type="button" id="master-zoom-label" onclick="setMasterZoom(1)" title="Đặt lại 100%" class="px-1.5 font-bold text-sky-700 text-[11px] min-w-[40px] text-center">100%</button>
+        <button type="button" onclick="adjustMasterZoom(0.1)" title="Phóng to bảng" class="w-6 h-6 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-700 font-bold">
+          <i class="fa-solid fa-plus text-[10px]"></i>
+        </button>
       </div>
     </section>
 
@@ -230,23 +282,23 @@
         <button onclick="changeMonth(-1)" class="px-4 py-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs rounded-xl transition shadow-sm flex items-center gap-1.5">
           <i class="fa-solid fa-chevron-left text-xs"></i> Tháng trước
         </button>
-        <h2 id="calendar-month-title" class="text-lg font-extrabold text-sky-800 tracking-tight">THÁNG 3 / 2027</h2>
-        <button onclick="changeMonth(1)" class="px-4 py-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs rounded-xl transition shadow-sm flex items-center gap-1.5">
+        <h2 id="calendar-month-title" class="text-sm md:text-lg font-extrabold text-sky-800 tracking-tight whitespace-nowrap">THÁNG 3 / 2027</h2>
+        <button onclick="changeMonth(1)" class="px-2.5 md:px-4 py-1.5 md:py-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-[11px] md:text-xs rounded-xl transition shadow-sm flex items-center gap-1 whitespace-nowrap">
           Tháng sau <i class="fa-solid fa-chevron-right text-xs"></i>
         </button>
       </div>
 
-      <div class="glass-card rounded-2xl p-4 shadow-xl border border-slate-200 overflow-x-auto">
-        <div class="grid grid-cols-7 gap-2 min-w-[700px]">
-          <div class="text-center font-bold text-xs uppercase text-slate-500 py-2">T2</div>
-          <div class="text-center font-bold text-xs uppercase text-slate-500 py-2">T3</div>
-          <div class="text-center font-bold text-xs uppercase text-slate-500 py-2">T4</div>
-          <div class="text-center font-bold text-xs uppercase text-slate-500 py-2">T5</div>
-          <div class="text-center font-bold text-xs uppercase text-slate-500 py-2">T6</div>
-          <div class="text-center font-bold text-xs uppercase text-sky-600 py-2">T7</div>
-          <div class="text-center font-bold text-xs uppercase text-rose-600 py-2">CN</div>
+      <div class="glass-card rounded-2xl p-1.5 md:p-4 shadow-xl border border-slate-200">
+        <div class="grid grid-cols-7 gap-1 md:gap-2">
+          <div class="text-center font-bold text-[10px] md:text-xs uppercase text-slate-500 py-1 md:py-2">T2</div>
+          <div class="text-center font-bold text-[10px] md:text-xs uppercase text-slate-500 py-1 md:py-2">T3</div>
+          <div class="text-center font-bold text-[10px] md:text-xs uppercase text-slate-500 py-1 md:py-2">T4</div>
+          <div class="text-center font-bold text-[10px] md:text-xs uppercase text-slate-500 py-1 md:py-2">T5</div>
+          <div class="text-center font-bold text-[10px] md:text-xs uppercase text-slate-500 py-1 md:py-2">T6</div>
+          <div class="text-center font-bold text-[10px] md:text-xs uppercase text-sky-600 py-1 md:py-2">T7</div>
+          <div class="text-center font-bold text-[10px] md:text-xs uppercase text-rose-600 py-1 md:py-2">CN</div>
         </div>
-        <div id="calendar-grid" class="grid grid-cols-7 gap-2 min-w-[700px] mt-1"></div>
+        <div id="calendar-grid" class="grid grid-cols-7 gap-1 md:gap-2 mt-1"></div>
       </div>
     </section>
 
@@ -264,6 +316,39 @@
 
       <div id="schools-list-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
+
+    <!-- ==================== VIEW 4: KHẢO SÁT (MOBILE-FIRST) ==================== -->
+    <section id="view-survey" class="hidden space-y-3">
+      <div class="glass-card rounded-2xl p-3 flex items-center gap-2">
+        <div class="relative flex-1">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+          <input type="text" id="survey-search-input" oninput="renderSurveyList()" placeholder="Tìm trường, phân hiệu, chương trình..." class="w-full pl-8 pr-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-sky-500/30">
+        </div>
+      </div>
+      <div id="survey-list-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- MODAL CHI TIẾT KHẢO SÁT -->
+    <div id="modal-survey-detail" class="fixed inset-0 z-50 flex items-end md:items-center justify-center bg-slate-900/50 backdrop-blur-sm hidden">
+      <div class="bg-white w-full md:max-w-lg rounded-t-2xl md:rounded-2xl p-4 md:p-6 shadow-2xl max-h-[88vh] flex flex-col">
+        <div class="flex items-start justify-between border-b pb-3 flex-shrink-0">
+          <div>
+            <h3 id="survey-detail-title" class="text-sm md:text-base font-bold text-sky-800">--</h3>
+            <p id="survey-detail-subtitle" class="text-xs text-slate-500 mt-0.5">--</p>
+          </div>
+          <button onclick="closeModal('modal-survey-detail')" class="text-slate-400 hover:text-slate-600 p-1">
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+        <div id="survey-detail-body" class="flex-1 overflow-y-auto py-3 space-y-3 text-xs"></div>
+        <div class="flex items-center justify-between pt-3 border-t flex-shrink-0">
+          <button id="btn-survey-edit-school" type="button" class="px-3.5 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5">
+            <i class="fa-solid fa-pen-to-square"></i> Sửa thông tin trường
+          </button>
+          <button onclick="closeModal('modal-survey-detail')" class="px-4 py-2 border border-slate-300 rounded-xl text-xs font-semibold text-slate-600">Đóng</button>
+        </div>
+      </div>
+    </div>
 
   </main>
 
@@ -331,29 +416,73 @@
       </div>
 
       <div class="space-y-4">
-        <div class="relative">
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Tên Trường *</label>
-          <input type="text" id="quick-school-name" oninput="handleQuickSchoolSearch(this.value)" placeholder="Nhập tên trường (gợi ý sẵn có hoặc tạo mới)..." class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-xs font-medium focus:ring-2 focus:ring-sky-500/30 outline-none">
-          <div id="quick-school-suggestions" class="absolute z-20 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-xl max-h-40 overflow-y-auto hidden"></div>
-        </div>
-
+        <!-- DANH SÁCH CHƯƠNG TRÌNH TRONG NGÀY -->
         <div>
           <div class="flex items-center justify-between mb-2">
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Chọn Phân Hiệu & Buổi Thực Hiện *</label>
-            <button onclick="openAddBranchModalInQuickBooking()" class="text-xs font-bold text-sky-600 hover:text-sky-700">
-              + Thêm phân hiệu mới
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Lịch Đang Làm Trong Ngày</label>
+            <button type="button" onclick="toggleQuickBookingAddForm(true)" class="px-3 py-1 bg-sky-600 hover:bg-sky-700 text-white rounded-lg text-xs font-bold shadow-sm flex items-center gap-1">
+              <i class="fa-solid fa-plus"></i> Thêm
             </button>
           </div>
+          <div id="quick-booking-day-events" class="space-y-2 max-h-44 overflow-y-auto pr-1"></div>
+        </div>
 
-          <div id="quick-booking-branches-list" class="space-y-2 max-h-60 overflow-y-auto pr-1">
-            <p class="text-xs text-slate-400 italic">Vui lòng nhập hoặc chọn trường...</p>
+        <!-- FORM THÊM LỊCH MỚI (ẨN MẶC ĐỊNH, HIỆN KHI ẤN THÊM) -->
+        <div id="quick-booking-add-form" class="hidden border-t pt-4 space-y-3">
+          <div class="relative">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Tên Trường *</label>
+            <input type="text" id="quick-school-name" onfocus="handleQuickSchoolSearch(this.value)" oninput="handleQuickSchoolSearch(this.value)" placeholder="Nhập hoặc chọn trường kèm phân hiệu..." class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-xs font-medium focus:ring-2 focus:ring-sky-500/30 outline-none">
+            <div id="quick-school-suggestions" class="absolute z-30 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-xl max-h-48 overflow-y-auto hidden"></div>
           </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Phân Hiệu *</label>
+              <button type="button" onclick="openAddBranchModalInQuickBooking()" class="text-xs font-bold text-sky-600 hover:text-sky-700">
+                + Thêm phân hiệu
+              </button>
+            </div>
+            <select id="quick-branch-select" onchange="loadQuickBranchInfo()" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs font-medium bg-white">
+              <option value="">-- Vui lòng chọn trường trước --</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-12 gap-2 text-xs">
+            <div class="col-span-3">
+              <label class="block font-semibold text-slate-600 mb-1">Số lượng HS</label>
+              <input type="text" id="quick-branch-students" onchange="saveQuickBranchInfo()" placeholder="Vd: 800" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-xl bg-white">
+            </div>
+            <div class="col-span-3">
+              <label class="block font-semibold text-slate-600 mb-1">Số lớp</label>
+              <input type="text" id="quick-branch-classes" onchange="saveQuickBranchInfo()" placeholder="Vd: 20" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-xl bg-white">
+            </div>
+            <div class="col-span-6">
+              <label class="block font-semibold text-slate-600 mb-1">Cách đặt tên lớp</label>
+              <input type="text" id="quick-branch-class-naming" onchange="saveQuickBranchInfo()" placeholder="Vd: 1A1, 1A2..." class="w-full px-2.5 py-1.5 border border-slate-300 rounded-xl bg-white">
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 pt-1 text-xs">
+            <span class="font-bold text-slate-600">Buổi:</span>
+            <label class="flex items-center gap-1.5 cursor-pointer font-medium text-slate-700">
+              <input type="radio" name="quick-session-radio" value="Cả ngày" checked class="accent-sky-600"> Cả ngày
+            </label>
+            <label class="flex items-center gap-1.5 cursor-pointer font-medium text-slate-700">
+              <input type="radio" name="quick-session-radio" value="Sáng" class="accent-sky-600"> Sáng
+            </label>
+            <label class="flex items-center gap-1.5 cursor-pointer font-medium text-slate-700">
+              <input type="radio" name="quick-session-radio" value="Chiều" class="accent-sky-600"> Chiều
+            </label>
+          </div>
+
+          <!-- Giữ container ẩn để tương thích nếu có code cũ tham chiếu -->
+          <div id="quick-booking-branches-list" class="hidden"></div>
         </div>
       </div>
 
       <div class="flex items-center justify-end gap-3 pt-3 border-t">
-        <button onclick="closeModal('modal-quick-booking')" class="px-4 py-2 border border-slate-300 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Hủy</button>
-        <button id="btn-save-quick-booking" onclick="submitQuickBooking()" class="px-5 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-bold shadow-md flex items-center gap-1.5">
+        <button onclick="closeModal('modal-quick-booking')" class="px-4 py-2 border border-slate-300 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Đóng</button>
+        <button id="btn-save-quick-booking" onclick="submitQuickBooking()" class="hidden px-5 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-bold shadow-md flex items-center gap-1.5">
           <i class="fa-solid fa-check"></i> Xác Nhận Đặt Lịch
         </button>
       </div>
@@ -389,7 +518,7 @@
           <i class="fa-solid fa-school text-sky-600"></i>
           <span>Trường Chính / Phân Hiệu [ Tên ]</span>
         </h2>
-        <p class="text-[11px] text-slate-500 font-medium">Chỉnh sửa thông tin chi tiết và cơ sở vật chất</p>
+        <p class="text-[11px] text-slate-500 font-medium">Chỉnh sửa thông tin chi tiết</p>
       </div>
       <div class="flex items-center gap-2">
         <button onclick="toggleSectionOutline()" class="px-3 py-1.5 bg-sky-50 hover:bg-sky-100 text-sky-700 rounded-xl text-xs font-bold flex items-center gap-1.5 border border-sky-200 shadow-sm transition">
@@ -412,6 +541,23 @@
 
     <!-- Body Container (Scrollable) -->
     <div class="flex-1 overflow-y-auto p-4 md:p-6 space-y-5 relative" id="edit-form-scroll-body">
+
+      <!-- CHƯƠNG TRÌNH MỚI NHẤT -->
+      <div id="school-latest-event-card" class="hidden glass-card rounded-2xl p-3.5 md:p-4 border border-sky-200 bg-sky-50/60 hover:bg-sky-100/80 cursor-pointer transition flex items-center justify-between gap-3" title="Ấn để mở chi tiết chương trình">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-sky-600 text-white flex items-center justify-center flex-shrink-0">
+            <i class="fa-solid fa-calendar-check"></i>
+          </div>
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-sky-700">Chương trình mới nhất</div>
+            <div id="school-latest-event-title" class="text-sm font-extrabold text-slate-800">--</div>
+          </div>
+        </div>
+        <div class="text-right flex-shrink-0">
+          <div class="text-[11px] font-semibold text-slate-500">Ngày thực hiện</div>
+          <div id="school-latest-event-date" class="text-xs font-bold text-sky-700">--</div>
+        </div>
+      </div>
 
       <!-- SECTION 1: THÔNG TIN CHUNG & BAN GIÁM HIỆU -->
       <div id="sec-info-general" class="glass-card rounded-2xl p-4 md:p-5 border border-slate-200/80 space-y-4">
@@ -467,8 +613,23 @@
             <div id="vp-rows-container" class="space-y-3"></div>
           </div>
 
+          <!-- ĐẦU MỐI LIÊN HỆ KHÁC -->
+          <div class="space-y-2 pt-2 border-t border-slate-100">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-extrabold uppercase text-slate-700 tracking-wider">Đầu Mối Liên Hệ Khác</label>
+              <button type="button" onclick="addOtherContactRow()" class="text-xs font-bold text-sky-600 hover:text-sky-700 flex items-center gap-1">
+                <i class="fa-solid fa-plus-circle"></i> Thêm đầu mối liên hệ khác
+              </button>
+            </div>
+            <div id="other-contacts-container" class="space-y-2"></div>
+          </div>
+
           <div class="grid grid-cols-1 md:grid-cols-4 gap-4 pt-2">
-            <div class="md:col-span-2">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Tên cũ</label>
+              <input type="text" id="school-old-name" onchange="markFormDirty()" placeholder="Tên cũ của trường..." class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl">
+            </div>
+            <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">Địa chỉ phân hiệu</label>
               <input type="text" id="school-address" onchange="markFormDirty()" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl">
             </div>
@@ -511,7 +672,8 @@
         <div id="sec-body-facilities" class="space-y-5">
           <div class="border border-slate-200 p-4 rounded-xl space-y-3 bg-white">
             <h4 class="font-bold text-sky-700 text-xs uppercase tracking-wider">A. Sân Khấu</h4>
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+            <!-- Dòng 1: Loại màn, Kích thước -->
+            <div class="grid grid-cols-2 gap-3 text-xs">
               <div>
                 <label class="block font-semibold text-slate-600">Loại màn</label>
                 <select id="fac-stage-type" onchange="markFormDirty()" class="w-full p-2 border rounded-lg">
@@ -523,7 +685,10 @@
                 <label class="block font-semibold text-slate-600">Kích thước</label>
                 <input type="text" id="fac-stage-size" onchange="markFormDirty()" placeholder="Vd: 8m x 4m" class="w-full p-2 border rounded-lg">
               </div>
+            </div>
 
+            <!-- Dòng 2: Cửa che led/Cánh gà, Kích thước cửa che led/Cánh gà, Chiều cao mái che -->
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-3 text-xs">
               <div>
                 <label class="block font-semibold text-slate-600">Cửa che led/Cánh gà</label>
                 <select id="fac-stage-curtain-wings-combo" onchange="handleCurtainWingsComboChange(this.value); markFormDirty();" class="w-full p-2 border rounded-lg font-medium">
@@ -533,10 +698,17 @@
                 </select>
               </div>
               <div id="fac-stage-combo-size-wrap" class="hidden">
-                <label class="block font-semibold text-slate-600" id="fac-stage-combo-size-label">Kích thước cửa che led/Cánh gà </label>
+                <label class="block font-semibold text-slate-600" id="fac-stage-combo-size-label">Kích thước</label>
                 <input type="text" id="fac-stage-combo-size" onchange="markFormDirty()" placeholder="Vd: 3x3m" class="w-full p-2 border rounded-lg">
               </div>
+              <div class="col-span-2 md:col-span-1">
+                <label class="block font-semibold text-slate-600">Chiều cao mái che</label>
+                <input type="text" id="fac-stage-roof-height" onchange="markFormDirty()" placeholder="Trên 3m / Không mái che" class="w-full p-2 border rounded-lg">
+              </div>
+            </div>
 
+            <!-- Dòng 3: Âm thanh, Nguồn điện, Thảm xịn, Diện tích sân khấu, Số lượng bậc, Tổng DT thảm cả bậc -->
+            <div class="grid grid-cols-2 md:grid-cols-6 gap-3 text-xs">
               <div>
                 <label class="block font-semibold text-slate-600">Âm thanh</label>
                 <select id="fac-stage-audio" onchange="markFormDirty()" class="w-full p-2 border rounded-lg">
@@ -551,10 +723,6 @@
                   <option value="2 pha">2 pha</option>
                   <option value="3 pha">3 pha</option>
                 </select>
-              </div>
-              <div>
-                <label class="block font-semibold text-slate-600">Chiều cao mái che</label>
-                <input type="text" id="fac-stage-roof-height" onchange="markFormDirty()" placeholder="Trên 3m / Không mái che" class="w-full p-2 border rounded-lg">
               </div>
               <div>
                 <label class="block font-semibold text-slate-600">Thảm xịn?</label>
@@ -572,13 +740,15 @@
                 <input type="number" id="fac-stage-steps" onchange="markFormDirty()" class="w-full p-2 border rounded-lg">
               </div>
               <div>
-                <label class="block font-semibold text-slate-600">Tổng DT trải thảm cả bậc</label>
+                <label class="block font-semibold text-slate-600">Tổng DT thảm cả bậc</label>
                 <input type="text" id="fac-stage-carpet-total-area" onchange="markFormDirty()" class="w-full p-2 border rounded-lg">
               </div>
-              <div class="md:col-span-4">
-                <label class="block font-semibold text-slate-600">Ghi chú sân khấu</label>
-                <input type="text" id="fac-stage-notes" onchange="markFormDirty()" class="w-full p-2 border rounded-lg">
-              </div>
+            </div>
+
+            <!-- Dòng 4: Ghi chú sân khấu -->
+            <div class="text-xs">
+              <label class="block font-semibold text-slate-600">Ghi chú sân khấu</label>
+              <input type="text" id="fac-stage-notes" onchange="markFormDirty()" class="w-full p-2 border rounded-lg">
             </div>
 
             <div class="pt-2">
@@ -593,6 +763,8 @@
             </div>
           </div>
 
+          <!-- 2.2 & 2.3 Mái che & Nhà thể chất -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <!-- 2.2 Mái che -->
           <div class="border border-slate-200 p-4 rounded-xl space-y-3 bg-white text-xs">
             <h4 class="font-bold text-sky-700 uppercase tracking-wider">B. Mái Che Sân Trường</h4>
@@ -628,7 +800,7 @@
           <!-- 2.3 Nhà thể chất -->
           <div class="border border-slate-200 p-4 rounded-xl space-y-3 bg-white text-xs">
             <h4 class="font-bold text-sky-700 uppercase tracking-wider">C. Nhà Thể Chất</h4>
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
               <div>
                 <label class="block font-semibold text-slate-600">Có nhà thể chất?</label>
                 <select id="fac-gym-has" onchange="toggleConditionalField('fac-gym-fields-wrap', this.value === 'Có'); markFormDirty();" class="w-full p-2 border rounded-lg">
@@ -636,12 +808,12 @@
                   <option value="Có">Có</option>
                 </select>
               </div>
-            </div>
-            <div id="fac-gym-fields-wrap" class="hidden grid grid-cols-1 md:grid-cols-4 gap-3 pt-2 border-t">
               <div>
                 <label class="block font-semibold text-slate-600">Diện tích</label>
                 <input type="text" id="fac-gym-area" onchange="markFormDirty()" class="w-full p-2 border rounded-lg">
               </div>
+            </div>
+            <div id="fac-gym-fields-wrap" class="hidden grid grid-cols-2 md:grid-cols-4 gap-3 pt-2 border-t">
               <div>
                 <label class="block font-semibold text-slate-600">Tầng mấy?</label>
                 <input type="text" id="fac-gym-floor" onchange="markFormDirty()" class="w-full p-2 border rounded-lg">
@@ -683,6 +855,7 @@
                 <div id="photos-list-gym" class="flex flex-wrap gap-2"></div>
               </div>
             </div>
+          </div>
           </div>
 
           <!-- 2.4 Sân bóng & Checkin & Luộc bánh chưng -->
@@ -784,57 +957,65 @@
     </div>
   </div>
 
+  <!-- MODAL XEM TỔNG QUAN TRƯỜNG & DANH SÁCH PHÂN HIỆU -->
+  <div id="modal-school-overview" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm hidden">
+    <div class="glass-modal w-full max-w-md rounded-2xl p-6 shadow-2xl border border-white/60 space-y-4">
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 id="school-overview-title" class="text-base font-bold text-sky-800 flex items-center gap-2">
+          <i class="fa-solid fa-school text-sky-600"></i> <span>Tên Trường</span>
+        </h3>
+        <button onclick="closeModal('modal-school-overview')" class="text-slate-400 hover:text-slate-600 p-1">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Danh sách phân hiệu:</div>
+          <button id="btn-overview-add-branch" type="button" class="text-[11px] font-bold text-sky-600 hover:text-sky-700 flex items-center gap-0.5">
+            <i class="fa-solid fa-plus text-[9px]"></i> Thêm phân hiệu
+          </button>
+        </div>
+        <div id="school-overview-branches" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+      </div>
+      <div class="flex justify-end pt-2 border-t">
+        <button onclick="closeModal('modal-school-overview')" class="px-4 py-1.5 border border-slate-300 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Đóng</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 5. FULLSCREEN EVENT FORM MODAL -->
   <div id="modal-create-event" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-md hidden flex flex-col">
     <div class="bg-white px-6 py-3.5 border-b flex items-center justify-between flex-shrink-0">
-      <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
-        <i class="fa-solid fa-wand-magic-sparkles text-sky-600"></i> Tạo / Chỉnh Sửa Chương Trình Sự Kiện
-      </h2>
-      <button onclick="closeModal('modal-create-event')" class="text-slate-400 hover:text-slate-600 p-1">
-        <i class="fa-solid fa-xmark text-xl"></i>
-      </button>
+      <div>
+        <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+          <i class="fa-solid fa-wand-magic-sparkles text-sky-600"></i> Tạo / Chỉnh Sửa Chương Trình Sự Kiện
+        </h2>
+        <p id="event-modal-school-label" class="text-xs font-semibold text-sky-700 mt-0.5"></p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-delete-current-event" type="button" onclick="deleteCurrentEditingEvent()" title="Xóa chương trình này" class="hidden text-rose-500 hover:text-rose-700 hover:bg-rose-50 p-2 rounded-lg transition">
+          <i class="fa-solid fa-trash-can text-base"></i>
+        </button>
+        <button onclick="closeModal('modal-create-event')" class="text-slate-400 hover:text-slate-600 p-1">
+          <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+      </div>
     </div>
 
     <div class="flex-1 overflow-y-auto p-6 space-y-5 bg-slate-50">
       <div class="max-w-4xl mx-auto space-y-5">
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
           <h3 class="font-extrabold text-xs uppercase tracking-wider text-slate-500 border-b pb-2">Thông Tin Cơ Bản</h3>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-            <div>
+          <div class="grid grid-cols-2 md:grid-cols-12 gap-3 text-xs">
+            <!-- Dòng 1: Phân loại, Loại sự kiện, Tên chương trình/sự kiện -->
+            <div class="col-span-1 md:col-span-2">
               <label class="block font-semibold text-slate-700 mb-1">Phân loại *</label>
               <select id="event-category" onchange="toggleEventCategoryFields(this.value)" class="w-full p-2 border rounded-xl font-medium">
                 <option value="Sự kiện">Sự kiện</option>
                 <option value="Dã ngoại">Dã ngoại</option>
               </select>
             </div>
-            <div>
-              <label class="block font-semibold text-slate-700 mb-1">Tên Sale *</label>
-              <input type="text" id="event-sale-name" placeholder="Gõ tên Sale..." class="w-full p-2 border rounded-xl">
-            </div>
-            <div>
-              <label class="block font-semibold text-slate-700 mb-1">Thời gian tổ chức *</label>
-              <input type="date" id="event-date" onchange="handleEventDateChange(this.value)" class="w-full p-2 border rounded-xl font-medium">
-            </div>
-
-            <div>
-              <label class="block font-semibold text-slate-700 mb-1">Buổi / Thời lượng *</label>
-              <select id="event-session" class="w-full p-2 border rounded-xl">
-                <option value="Cả ngày">Cả ngày</option>
-                <option value="Sáng">Sáng</option>
-                <option value="Chiều">Chiều</option>
-              </select>
-            </div>
-            <div class="md:col-span-2">
-              <label class="block font-semibold text-slate-700 mb-1">Tên Chương Trình / Sự Kiện *</label>
-              <input type="text" id="event-title" placeholder="Vd: Lễ Hội Bánh Chưng 2027" class="w-full p-2 border rounded-xl">
-            </div>
-          </div>
-        </div>
-
-        <div id="event-fields-sukien" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4 text-xs">
-          <h3 class="font-extrabold text-xs uppercase tracking-wider text-sky-700 border-b pb-2">Chi Tiết Sự Kiện</h3>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
+            <div id="event-sub-type-wrap" class="col-span-1 md:col-span-3">
               <label class="block font-semibold text-slate-700 mb-1">Loại Sự Kiện *</label>
               <select id="event-sub-type" class="w-full p-2 border rounded-xl font-medium">
                 <option value="Lễ hội bánh chưng">Lễ hội bánh chưng</option>
@@ -842,51 +1023,123 @@
                 <option value="Sự kiện khác">Sự kiện khác</option>
               </select>
             </div>
-            <div>
+            <div class="col-span-2 md:col-span-7">
+              <label class="block font-semibold text-slate-700 mb-1">Tên Chương Trình / Sự Kiện *</label>
+              <input type="text" id="event-title" placeholder="Vd: Lễ Hội Bánh Chưng 2027" class="w-full p-2 border rounded-xl">
+            </div>
+
+            <!-- Dòng 2: Thời gian tổ chức, Buổi/thời lượng, Sale, Phụ trách dự án -->
+            <div class="col-span-1 md:col-span-2">
+              <label class="block font-semibold text-slate-700 mb-1">Thời gian tổ chức *</label>
+              <input type="date" id="event-date" onchange="handleEventDateChange(this.value)" class="w-full p-2 border rounded-xl font-medium">
+            </div>
+            <div class="col-span-1 md:col-span-2">
+              <label class="block font-semibold text-slate-700 mb-1">Buổi / Thời lượng *</label>
+              <select id="event-session" class="w-full p-2 border rounded-xl">
+                <option value="Cả ngày">Cả ngày</option>
+                <option value="Sáng">Sáng</option>
+                <option value="Chiều">Chiều</option>
+              </select>
+            </div>
+            <div class="col-span-1 md:col-span-4">
+              <label class="block font-semibold text-slate-700 mb-1">Tên Sale *</label>
+              <input type="text" id="event-sale-name" placeholder="Gõ tên Sale..." class="w-full p-2 border rounded-xl">
+            </div>
+            <div class="col-span-1 md:col-span-4">
               <label class="block font-semibold text-slate-700 mb-1">Phụ trách Dự án</label>
               <input type="text" id="event-lead" class="w-full p-2 border rounded-xl">
             </div>
-            
-            <div class="space-y-1">
-              <label class="block font-semibold text-slate-700">Tên MC & Ca Làm Việc</label>
-              <div class="flex gap-1.5">
-                <input type="text" id="event-mc" placeholder="Vd: MC Minh Hiếu..." class="flex-1 p-2 border rounded-xl">
-                <select id="event-mc-shift" class="w-24 p-2 border rounded-xl font-semibold bg-slate-50">
+          </div>
+        </div>
+
+        <div id="event-fields-sukien" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4 text-xs">
+          <h3 class="font-extrabold text-xs uppercase tracking-wider text-sky-700 border-b pb-2">Chi Tiết Sự Kiện</h3>
+
+          <!-- NHÂN SỰ -->
+          <div class="bg-slate-50 p-3.5 rounded-xl border space-y-3">
+            <span class="font-bold text-slate-700 uppercase text-xs tracking-wider block border-b pb-1.5">Nhân Sự</span>
+            <div class="flex flex-wrap items-end gap-3">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Tên MC</label>
+                <input type="text" id="event-mc" placeholder="Vd: MC Minh Hiếu..." class="w-48 p-1.5 border rounded-xl bg-white">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Ca làm</label>
+                <select id="event-mc-shift" class="w-24 p-1.5 border rounded-xl font-semibold bg-white">
                   <option value="Sáng">Sáng</option>
                   <option value="Chiều">Chiều</option>
                   <option value="Tối">Tối</option>
                 </select>
               </div>
             </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+              <div>
+                <label class="block font-semibold text-red-600 mb-1">CTV Sáng</label>
+                <div class="flex items-center gap-1.5">
+                  <input type="number" id="event-ctv-sang" min="0" value="0" class="w-16 p-1.5 border rounded-lg bg-white text-center font-semibold">
+                  <span class="text-slate-600 font-medium">người</span>
+                </div>
+              </div>
+              <div>
+                <label class="block font-semibold text-blue-700 mb-1">CTV Chiều</label>
+                <div class="flex items-center gap-1.5">
+                  <input type="number" id="event-ctv-chieu" min="0" value="0" class="w-16 p-1.5 border rounded-lg bg-white text-center font-semibold">
+                  <span class="text-slate-600 font-medium">người</span>
+                </div>
+              </div>
+              <div>
+                <label class="block font-semibold text-purple-700 mb-1">CTV Tối</label>
+                <div class="flex items-center gap-1.5">
+                  <input type="number" id="event-ctv-toi" min="0" value="0" class="w-16 p-1.5 border rounded-lg bg-white text-center font-semibold">
+                  <span class="text-slate-600 font-medium">người</span>
+                </div>
+              </div>
+              <div>
+                <label class="block font-semibold text-amber-700 mb-1">Luộc bánh</label>
+                <div class="flex items-center gap-1.5">
+                  <input type="number" id="event-cook-staff" min="0" value="0" class="w-16 p-1.5 border rounded-lg bg-white text-center font-semibold">
+                  <span class="text-slate-600 font-medium">người</span>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-12 gap-3 pt-2 border-t border-slate-200/80">
+              <div class="col-span-1 md:col-span-2">
+                <label class="block font-semibold text-slate-600 mb-1">Số lượng lớp</label>
+                <input type="text" id="event-branch-classes" placeholder="Vd: 20 lớp" class="w-full p-1.5 border rounded-lg bg-white">
+              </div>
+              <div class="col-span-1 md:col-span-2">
+                <label class="block font-semibold text-slate-600 mb-1">Số lượng học sinh</label>
+                <input type="text" id="event-branch-students" placeholder="Vd: 800 HS" class="w-full p-1.5 border rounded-lg bg-white">
+              </div>
+              <div class="col-span-2 md:col-span-8">
+                <label class="block font-semibold text-slate-600 mb-1">Cách đặt tên lớp</label>
+                <input type="text" id="event-branch-class-naming" placeholder="Vd: 1A1, 1A2..." class="w-full p-1.5 border rounded-lg bg-white">
+              </div>
+            </div>
+            <div class="flex items-center gap-2 pt-2 border-t border-slate-200/80">
+              <label class="font-semibold text-slate-600 whitespace-nowrap">Ghi chú:</label>
+              <input type="text" id="event-hr-notes" placeholder="Ghi chú nhân sự..." class="flex-1 p-1.5 border rounded-lg bg-white">
+            </div>
           </div>
 
-          <!-- CTV & Media -->
-          <div class="grid grid-cols-1 md:grid-cols-5 gap-3 bg-slate-50 p-3 rounded-xl border">
-            <div>
-              <label class="block font-semibold text-red-600">CTV Sáng</label>
-              <input type="number" id="event-ctv-sang" min="0" value="0" class="w-full p-2 border rounded-lg bg-white">
-            </div>
-            <div>
-              <label class="block font-semibold text-blue-700">CTV Chiều</label>
-              <input type="number" id="event-ctv-chieu" min="0" value="0" class="w-full p-2 border rounded-lg bg-white">
-            </div>
-            <div>
-              <label class="block font-semibold text-purple-700">CTV Tối</label>
-              <input type="number" id="event-ctv-toi" min="0" value="0" class="w-full p-2 border rounded-lg bg-white">
-            </div>
-            <div>
-              <label class="block font-semibold text-slate-600">Quay phim</label>
-              <select id="event-media-quay" class="w-full p-2 border rounded-lg bg-white">
-                <option value="Không">Không</option>
-                <option value="Có">Có quay</option>
-              </select>
-            </div>
-            <div>
-              <label class="block font-semibold text-slate-600">Chụp ảnh</label>
-              <select id="event-media-chup" class="w-full p-2 border rounded-lg bg-white">
-                <option value="Không">Không</option>
-                <option value="Có">Có chụp</option>
-              </select>
+          <!-- MEDIA -->
+          <div class="bg-slate-50 p-3.5 rounded-xl border space-y-2">
+            <span class="font-bold text-slate-700 uppercase text-xs tracking-wider block border-b pb-1.5">Media</span>
+            <div class="flex flex-wrap items-center gap-3">
+              <div>
+                <label class="block font-semibold text-slate-600 mb-1">Quay phim</label>
+                <select id="event-media-quay" class="w-36 p-1.5 border rounded-lg bg-white">
+                  <option value="Không">Không</option>
+                  <option value="Có">Có quay</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600 mb-1">Chụp ảnh</label>
+                <select id="event-media-chup" class="w-36 p-1.5 border rounded-lg bg-white">
+                  <option value="Không">Không</option>
+                  <option value="Có">Có chụp</option>
+                </select>
+              </div>
             </div>
           </div>
 
@@ -964,8 +1217,14 @@
               <div class="bg-white p-3 rounded-lg border border-amber-100 space-y-2.5">
                 <div class="font-bold text-slate-700 text-xs border-b pb-1">Sân khấu</div>
                 <div>
-                  <label class="block text-[11px] font-semibold text-slate-600">Backdrop / LED (Từ cơ sở vật chất)</label>
-                  <div id="event-decor-backdrop-info" class="p-2 bg-slate-50 border rounded-lg text-xs text-slate-700 font-medium">--</div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Backdrop / LED</label>
+                  <div class="grid grid-cols-2 gap-2">
+                    <select id="event-decor-stage-type" onchange="syncEventStageFacility()" class="w-full p-2 border rounded-lg bg-white text-xs font-medium">
+                      <option value="Màn LED">Màn LED</option>
+                      <option value="Backdrop">Backdrop</option>
+                    </select>
+                    <input type="text" id="event-decor-stage-size" onchange="syncEventStageFacility()" placeholder="Vd: 8m x 4m" class="w-full p-2 border rounded-lg bg-white text-xs">
+                  </div>
                 </div>
                 <div>
                   <label class="block text-[11px] font-semibold text-slate-600">Cánh gà</label>
@@ -974,14 +1233,6 @@
                     <option value="Cánh gà mẫu riêng">Cánh gà mẫu riêng</option>
                   </select>
                   <div id="event-decor-wings-info" class="mt-1 p-2 bg-slate-50 border rounded text-[11px] text-slate-600 space-y-0.5"></div>
-                </div>
-                <div>
-                  <label class="block text-[11px] font-semibold text-slate-600">Âm thanh</label>
-                  <select id="event-decor-audio" onchange="updateEventDecorInfo()" class="w-full p-2 border rounded-lg bg-white text-xs">
-                    <option value="Thuê">Thuê</option>
-                    <option value="Của trường">Của trường</option>
-                  </select>
-                  <div id="event-decor-audio-info" class="mt-1 p-2 bg-slate-50 border rounded text-[11px] text-slate-600"></div>
                 </div>
               </div>
 
@@ -1006,6 +1257,25 @@
                   </select>
                   <div id="event-decor-carpet-info" class="mt-1 p-2 bg-slate-50 border rounded text-[11px] text-slate-600 space-y-0.5"></div>
                 </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MỤC ÂM THANH -->
+          <div class="border p-4 rounded-xl space-y-2 bg-slate-50">
+            <span class="font-bold text-slate-700 uppercase text-xs tracking-wider block">Âm Thanh</span>
+            <div class="flex flex-wrap items-center gap-3">
+              <select id="event-decor-audio" onchange="updateEventDecorInfo()" class="w-36 p-1.5 border rounded-lg bg-white text-xs font-medium">
+                <option value="Thuê">Thuê</option>
+                <option value="Của trường">Của trường</option>
+              </select>
+              <div class="flex items-center gap-2 px-3 py-1 bg-white border rounded-lg text-[11px] text-slate-600">
+                <span>• Âm thanh của trường:</span>
+                <select id="event-school-audio-status" onchange="syncEventSchoolAudio()" class="font-bold text-slate-800 bg-transparent focus:outline-none cursor-pointer">
+                  <option value="Không có">Không có</option>
+                  <option value="Kém">Kém</option>
+                  <option value="Tốt">Tốt</option>
+                </select>
               </div>
             </div>
           </div>
@@ -1341,9 +1611,41 @@
       </div>
       <h3 id="confirm-title" class="font-bold text-slate-800 text-base">Xác Nhận Hành Động</h3>
       <p id="confirm-msg" class="text-xs text-slate-600">Bạn có chắc chắn muốn thực hiện thao tác này không?</p>
-      <div class="flex items-center justify-center gap-3 pt-2">
-        <button id="confirm-btn-cancel" class="px-4 py-2 border rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Hủy</button>
-        <button id="confirm-btn-ok" class="px-5 py-2 bg-sky-600 text-white rounded-xl text-xs font-bold shadow-md hover:bg-sky-700">Đồng ý</button>
+      <div class="flex items-center justify-center gap-2 pt-2">
+        <button type="button" onclick="closeModal('modal-confirm')" class="px-3.5 py-2 border border-slate-200 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Quay lại</button>
+        <button id="confirm-btn-cancel" class="px-3.5 py-2 border border-rose-200 bg-rose-50 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-100">Không lưu</button>
+        <button id="confirm-btn-ok" class="px-4 py-2 bg-sky-600 text-white rounded-xl text-xs font-bold shadow-md hover:bg-sky-700">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODERN APP ALERT MODAL -->
+  <div id="modal-app-alert" class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm hidden">
+    <div class="glass-modal w-full max-w-sm rounded-2xl p-5 shadow-2xl border border-white/60 space-y-4 text-center">
+      <div id="app-alert-icon" class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-xl">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <h3 id="app-alert-title" class="font-bold text-slate-800 text-base">Thông Báo</h3>
+      <p id="app-alert-msg" class="text-xs text-slate-600 leading-relaxed"></p>
+      <div class="pt-1">
+        <button type="button" onclick="closeModal('modal-app-alert')" class="px-6 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-bold shadow-md">Đã hiểu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODERN APP PROMPT MODAL -->
+  <div id="modal-app-prompt" class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm hidden">
+    <div class="glass-modal w-full max-w-sm rounded-2xl p-5 shadow-2xl border border-white/60 space-y-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 bg-sky-100 text-sky-600 rounded-xl flex items-center justify-center text-sm flex-shrink-0">
+          <i class="fa-solid fa-pen-to-square"></i>
+        </div>
+        <h3 id="app-prompt-title" class="font-bold text-slate-800 text-sm">Nhập thông tin</h3>
+      </div>
+      <input type="text" id="app-prompt-input" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-xs font-medium focus:ring-2 focus:ring-sky-500/30 outline-none">
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button type="button" onclick="closeModal('modal-app-prompt')" class="px-4 py-2 border border-slate-200 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Hủy</button>
+        <button id="app-prompt-ok" type="button" class="px-5 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-bold shadow-md">Xác nhận</button>
       </div>
     </div>
   </div>
@@ -1360,8 +1662,8 @@
     let activeTab = 'master';
     let masterEventType = 'Sự kiện';
     let masterColFilter = 'all';
-    let quickCalendarYear = 2027;
-    let quickCalendarMonth = 2;
+    let quickCalendarYear = new Date().getFullYear();
+    let quickCalendarMonth = new Date().getMonth();
 
     let editingSchoolId = null;
     let editingBranchId = null;
@@ -1497,12 +1799,12 @@
           } else {
             console.error("Lỗi:", result);
             alert("Lỗi tải file: " + (result.error || "Không rõ nguyên nhân"));
-            currentEventProgramFileUrl = ABA_DRIVE_FOLDER_URL;
+            currentEventProgramFileUrl = reader.result;
           }
         } catch (err) {
           console.error("Lỗi kết nối:", err);
           alert("Không thể kết nối đến Web App Google Apps Script!");
-          currentEventProgramFileUrl = ABA_DRIVE_FOLDER_URL;
+          currentEventProgramFileUrl = reader.result;
         } finally {
           isUploadingProgramFile = false;
           renderProgramFileDisplay();
@@ -1609,10 +1911,28 @@
       } catch(e) { console.error(e); }
     }
 
+    let _syncBgTimer = null;
     function saveDatabaseToLocal() {
       try {
         localStorage.setItem('aba_event_db', JSON.stringify(db));
       } catch(e) { console.error(e); }
+
+      // Tự động đồng bộ ngầm lên Google Sheets
+      if (typeof GOOGLE_APPS_SCRIPT_URL !== 'undefined' && GOOGLE_APPS_SCRIPT_URL && !GOOGLE_APPS_SCRIPT_URL.includes("SAMPLE")) {
+        clearTimeout(_syncBgTimer);
+        _syncBgTimer = setTimeout(() => {
+          fetch(GOOGLE_APPS_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'syncAll',
+              schools: db.schools || [],
+              events: db.events || []
+            })
+          }).catch(err => console.warn('Sync Google Sheets ngầm lỗi:', err));
+        }, 500);
+      }
     }
 
     function seedInitialMockData() {
@@ -1728,17 +2048,21 @@
       document.getElementById('view-master').classList.toggle('hidden', tab !== 'master');
       document.getElementById('view-quick').classList.toggle('hidden', tab !== 'quick');
       document.getElementById('view-schools').classList.toggle('hidden', tab !== 'schools');
+      document.getElementById('view-survey')?.classList.toggle('hidden', tab !== 'survey');
 
-      ['master', 'quick', 'schools'].forEach(t => {
+      ['master', 'quick', 'schools', 'survey'].forEach(t => {
         const btn = document.getElementById(`tab-${t}-btn`);
-        btn.className = (t === tab)
-          ? "px-4 py-2 text-xs font-bold rounded-lg transition-all duration-200 text-sky-700 bg-white shadow-sm flex items-center gap-2"
-          : "px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 rounded-lg transition-all duration-200 flex items-center gap-2";
+        if (btn) {
+          btn.className = (t === tab)
+            ? "flex-1 md:flex-none justify-center px-1.5 md:px-4 py-1.5 md:py-2 text-[10px] md:text-xs font-bold rounded-lg transition-all duration-200 text-sky-700 bg-white shadow-sm flex items-center gap-1 md:gap-2 whitespace-nowrap"
+            : "flex-1 md:flex-none justify-center px-1.5 md:px-4 py-1.5 md:py-2 text-[10px] md:text-xs font-semibold text-slate-600 hover:text-slate-900 rounded-lg transition-all duration-200 flex items-center gap-1 md:gap-2 whitespace-nowrap";
+        }
       });
 
       if (tab === 'master') renderMasterTable();
       if (tab === 'quick') renderQuickCalendar();
       if (tab === 'schools') renderSchoolsList();
+      if (tab === 'survey') renderSurveyList();
     }
 
     // ==================== VIEW 1: MASTER TABLE & NESTED HEADERS ====================
@@ -2083,12 +2407,15 @@
       `;
 
       if (masterEventType === 'Sự kiện') {
-        if (masterColFilter === 'all' || masterColFilter === 'book') {
+        if (masterColFilter === 'all') {
           row1HTML += `
             <th rowspan="2" class="p-2.5 min-w-[150px] border-b border-slate-200">Tên Chương Trình</th>
-            <th rowspan="2" class="p-2.5 min-w-[120px] border-b border-slate-200">MC</th>
+            <th colspan="2" class="p-1.5 text-center bg-sky-100/80 border-b border-r border-slate-300 text-sky-900">HỌC SINH</th>
+            <th rowspan="2" class="p-2.5 min-w-[80px] border-b border-slate-200">MC</th>
             <th colspan="3" class="p-1.5 text-center bg-slate-200/70 border-b border-r border-slate-300">CTV</th>
+            <th rowspan="2" class="p-2.5 min-w-[75px] border-b border-slate-200">Luộc bánh</th>
             <th colspan="3" class="p-1.5 text-center bg-slate-200/70 border-b border-r border-slate-300">TRẠI & CỔNG HƠI</th>
+            <th rowspan="2" class="p-2.5 min-w-[100px] border-b border-r border-slate-300">Âm thanh</th>
             <th colspan="2" class="p-1.5 text-center bg-slate-200/70 border-b border-r border-slate-300">MEDIA</th>
             <th colspan="4" class="p-1.5 text-center bg-slate-200/70 border-b border-r border-slate-300">TIẾT MỤC</th>
             <th colspan="3" class="p-1.5 text-center bg-purple-200/70 border-b border-r border-slate-300">NGHỆ NHÂN</th>
@@ -2096,45 +2423,79 @@
             <th rowspan="2" class="p-2.5 min-w-[150px] border-b border-slate-200">Trò Chơi Yêu Cầu</th>
             <th rowspan="2" class="p-2.5 min-w-[110px] border-b border-slate-200">Trả Bánh</th>
             <th rowspan="2" class="p-2.5 min-w-[130px] border-b border-slate-200">Bánh Tặng Giáo Viên</th>
-            <th rowspan="2" class="p-2.5 min-w-[100px] border-b border-slate-200">Âm thanh</th>
           `;
 
           row2HTML += `
+            <th class="p-1.5 text-center min-w-[70px] border-b border-slate-200 text-sky-900">Số lượng</th>
+            <th class="p-1.5 text-center min-w-[70px] border-b border-r border-slate-300 text-sky-900">Số lớp</th>
             <th class="p-1 text-center text-red-600 font-extrabold w-10 border-b border-slate-200">Sáng</th>
             <th class="p-1 text-center text-blue-700 font-extrabold w-10 border-b border-slate-200">Chiều</th>
             <th class="p-1 text-center text-purple-700 font-extrabold w-10 border-b border-r border-slate-300">Tối</th>
 
             <th class="p-2.5 min-w-[130px] border-b border-slate-200">Loại Trại</th>
-            <th class="p-2.5 min-w-[120px] border-b border-slate-200">Bàn Giao</th>
+            <th class="p-2.5 min-w-[80px] border-b border-slate-200">Bàn Giao</th>
             <th class="p-2.5 min-w-[120px] border-b border-r border-slate-300">Cổng Hơi</th>
 
             <th class="p-1.5 text-center text-[11px] font-extrabold text-slate-700 min-w-[60px] border-b border-slate-200">QUAY</th>
             <th class="p-1.5 text-center text-[11px] font-extrabold text-slate-700 min-w-[60px] border-b border-r border-slate-300">CHỤP</th>
 
-            <th class="p-2.5 min-w-[110px] border-b border-slate-200">Trống</th>
-            <th class="p-2.5 min-w-[110px] border-b border-slate-200">Lân</th>
+            <th class="p-2.5 min-w-[80px] border-b border-slate-200">Trống</th>
+            <th class="p-2.5 min-w-[80px] border-b border-slate-200">Lân</th>
             <th class="p-2.5 min-w-[110px] border-b border-slate-200">Xiếc</th>
-            <th class="p-2.5 min-w-[110px] border-b border-r border-slate-300">Robot</th>
+            <th class="p-2.5 min-w-[80px] border-b border-r border-slate-300">Robot</th>
 
-            <th class="p-2.5 min-w-[110px] border-b border-slate-200 text-purple-900">Ông Đồ</th>
-            <th class="p-2.5 min-w-[110px] border-b border-slate-200 text-purple-900">Tò He</th>
+            <th class="p-2.5 min-w-[80px] border-b border-slate-200 text-purple-900">Ông Đồ</th>
+            <th class="p-2.5 min-w-[80px] border-b border-slate-200 text-purple-900">Tò He</th>
             <th class="p-2.5 min-w-[110px] border-b border-r border-slate-300 text-purple-900">Khác</th>
 
-            <th class="p-2.5 min-w-[280px] border-b border-slate-200">Thi</th>
+            <th class="p-2.5 min-w-[100px] border-b border-slate-200">Thi</th>
             <th class="p-2.5 min-w-[120px] border-b border-r border-slate-300">Sumo</th>
           `;
-        }
-
-        if (masterColFilter === 'hr') {
+        } else if (masterColFilter === 'book') {
           row1HTML += `
-            <th rowspan="2" class="p-2.5 min-w-[120px] border-b border-slate-200">MC</th>
-            <th colspan="3" class="p-1.5 text-center bg-slate-200/70 border-b border-r border-slate-300">CTV</th>
+            <th colspan="2" class="p-1.5 text-center bg-sky-100/80 border-b border-r border-slate-300 text-sky-900">HỌC SINH</th>
+            <th colspan="3" class="p-1.5 text-center bg-slate-200/70 border-b border-r border-slate-300">TRẠI & CỔNG HƠI</th>
+            <th rowspan="2" class="p-2.5 min-w-[100px] border-b border-r border-slate-300">Âm thanh</th>
             <th colspan="2" class="p-1.5 text-center bg-slate-200/70 border-b border-r border-slate-300">MEDIA</th>
             <th colspan="4" class="p-1.5 text-center bg-slate-200/70 border-b border-r border-slate-300">TIẾT MỤC</th>
             <th colspan="3" class="p-1.5 text-center bg-purple-200/70 border-b border-r border-slate-300">NGHỆ NHÂN</th>
           `;
 
           row2HTML += `
+            <th class="p-1.5 text-center min-w-[70px] border-b border-slate-200 text-sky-900">Số lượng</th>
+            <th class="p-1.5 text-center min-w-[70px] border-b border-r border-slate-300 text-sky-900">Số lớp</th>
+            <th class="p-2.5 min-w-[130px] border-b border-slate-200">Loại Trại</th>
+            <th class="p-2.5 min-w-[80px] border-b border-slate-200">Bàn Giao</th>
+            <th class="p-2.5 min-w-[120px] border-b border-r border-slate-300">Cổng Hơi</th>
+
+            <th class="p-1.5 text-center text-[11px] font-extrabold text-slate-700 min-w-[60px] border-b border-slate-200">QUAY</th>
+            <th class="p-1.5 text-center text-[11px] font-extrabold text-slate-700 min-w-[60px] border-b border-r border-slate-300">CHỤP</th>
+
+            <th class="p-2.5 min-w-[80px] border-b border-slate-200">Trống</th>
+            <th class="p-2.5 min-w-[80px] border-b border-slate-200">Lân</th>
+            <th class="p-2.5 min-w-[110px] border-b border-slate-200">Xiếc</th>
+            <th class="p-2.5 min-w-[80px] border-b border-r border-slate-300">Robot</th>
+
+            <th class="p-2.5 min-w-[80px] border-b border-slate-200 text-purple-900">Ông Đồ</th>
+            <th class="p-2.5 min-w-[80px] border-b border-slate-200 text-purple-900">Tò He</th>
+            <th class="p-2.5 min-w-[110px] border-b border-r border-slate-300 text-purple-900">Khác</th>
+          `;
+        }
+
+        if (masterColFilter === 'hr') {
+          row1HTML += `
+            <th colspan="2" class="p-1.5 text-center bg-sky-100/80 border-b border-r border-slate-300 text-sky-900">HỌC SINH</th>
+            <th rowspan="2" class="p-2.5 min-w-[80px] border-b border-slate-200">MC</th>
+            <th colspan="3" class="p-1.5 text-center bg-slate-200/70 border-b border-r border-slate-300">CTV</th>
+            <th rowspan="2" class="p-2.5 min-w-[75px] border-b border-slate-200">Luộc bánh</th>
+            <th colspan="2" class="p-1.5 text-center bg-slate-200/70 border-b border-r border-slate-300">MEDIA</th>
+            <th colspan="4" class="p-1.5 text-center bg-slate-200/70 border-b border-r border-slate-300">TIẾT MỤC</th>
+            <th colspan="3" class="p-1.5 text-center bg-purple-200/70 border-b border-r border-slate-300">NGHỆ NHÂN</th>
+          `;
+
+          row2HTML += `
+            <th class="p-1.5 text-center min-w-[70px] border-b border-slate-200 text-sky-900">Số lượng</th>
+            <th class="p-1.5 text-center min-w-[70px] border-b border-r border-slate-300 text-sky-900">Số lớp</th>
             <th class="p-1 text-center text-red-600 font-extrabold w-10 border-b border-slate-200">Sáng</th>
             <th class="p-1 text-center text-blue-700 font-extrabold w-10 border-b border-slate-200">Chiều</th>
             <th class="p-1 text-center text-purple-700 font-extrabold w-10 border-b border-r border-slate-300">Tối</th>
@@ -2142,24 +2503,46 @@
             <th class="p-1.5 text-center text-[11px] font-extrabold text-slate-700 min-w-[60px] border-b border-slate-200">QUAY</th>
             <th class="p-1.5 text-center text-[11px] font-extrabold text-slate-700 min-w-[60px] border-b border-r border-slate-300">CHỤP</th>
 
-            <th class="p-2.5 min-w-[110px] border-b border-slate-200">Trống</th>
-            <th class="p-2.5 min-w-[110px] border-b border-slate-200">Lân</th>
+            <th class="p-2.5 min-w-[80px] border-b border-slate-200">Trống</th>
+            <th class="p-2.5 min-w-[80px] border-b border-slate-200">Lân</th>
             <th class="p-2.5 min-w-[110px] border-b border-slate-200">Xiếc</th>
-            <th class="p-2.5 min-w-[110px] border-b border-r border-slate-300">Robot</th>
+            <th class="p-2.5 min-w-[80px] border-b border-r border-slate-300">Robot</th>
 
-            <th class="p-2.5 min-w-[110px] border-b border-slate-200 text-purple-900">Ông Đồ</th>
-            <th class="p-2.5 min-w-[110px] border-b border-slate-200 text-purple-900">Tò He</th>
+            <th class="p-2.5 min-w-[80px] border-b border-slate-200 text-purple-900">Ông Đồ</th>
+            <th class="p-2.5 min-w-[80px] border-b border-slate-200 text-purple-900">Tò He</th>
             <th class="p-2.5 min-w-[110px] border-b border-r border-slate-300 text-purple-900">Khác</th>
           `;
         }
 
         if (masterColFilter === 'all' || masterColFilter === 'setup') {
           row1HTML += `<th rowspan="2" class="p-2.5 text-center border-b border-slate-200">Layout</th>`;
+          if (masterColFilter === 'setup') {
+            row1HTML += `
+              <th colspan="3" class="p-1.5 text-center bg-slate-200/70 border-b border-r border-slate-300">TRẠI & CỔNG HƠI</th>
+              <th colspan="3" class="p-1.5 text-center bg-amber-100/80 border-b border-r border-slate-300 text-amber-900">TRANG TRÍ</th>
+            `;
+            row2HTML += `
+              <th class="p-2.5 min-w-[130px] border-b border-slate-200">Loại Trại</th>
+              <th class="p-2.5 min-w-[80px] border-b border-slate-200">Bàn Giao</th>
+              <th class="p-2.5 min-w-[120px] border-b border-r border-slate-300">Cổng Hơi</th>
+              <th class="p-2.5 min-w-[110px] border-b border-slate-200 text-amber-900">Back/LED</th>
+              <th class="p-2.5 min-w-[110px] border-b border-slate-200 text-amber-900">Check in</th>
+              <th class="p-2.5 min-w-[160px] border-b border-r border-slate-300 text-amber-900">Thảm sân khấu</th>
+            `;
+          }
         }
 
-                if (masterColFilter === 'all' || masterColFilter === 'design') {
+        if (masterColFilter === 'all' || masterColFilter === 'design') {
+          if (masterColFilter === 'design') {
+            row1HTML += `<th colspan="3" class="p-1.5 text-center bg-amber-100/80 border-b border-r border-slate-300 text-amber-900">TRANG TRÍ</th>`;
+            row2HTML += `
+              <th class="p-2.5 min-w-[110px] border-b border-slate-200 text-amber-900">Back/LED</th>
+              <th class="p-2.5 min-w-[110px] border-b border-slate-200 text-amber-900">Check in</th>
+              <th class="p-2.5 min-w-[160px] border-b border-r border-slate-300 text-amber-900">Thảm sân khấu</th>
+            `;
+          }
           row1HTML += `
-            <th rowspan="2" class="p-1.5 min-w-[150px] border-b border-slate-200">Thiết Kế</th>
+            <th rowspan="2" class="p-1.5 min-w-[75px] border-b border-slate-200">Thiết Kế</th>
             <th rowspan="2" class="p-1.5 min-w-[150px] text-center border-b border-slate-200">File Chương Trình</th>
           `;
         }
@@ -2239,18 +2622,18 @@
 
           <!-- CLICK VÀO TÊN TRƯỜNG: MỞ THẲNG BẢNG THÔNG TIN TRƯỜNG -->
           <td class="p-2 sticky-col-2 master-table-cell font-bold cursor-pointer hover:bg-sky-100/70 rounded transition" onclick="openEditSchoolDetails('${currentSchId}', '${currentBrId}')" title="Nhấp để mở bảng thông tin trường & phân hiệu">
-            <div class="text-sky-800 leading-snug hover:underline flex items-center gap-1">
-              <i class="fa-solid fa-school text-sky-600 text-[10px]"></i>
+            <div class="text-sky-800 leading-snug hover:underline">
               <span>${schName}</span>
             </div>
-            <div class="text-[11px] text-slate-500 font-semibold pl-3.5">${brName}</div>
+            <div class="text-[11px] text-slate-500 font-semibold">${brName}</div>
+            ${branch?.oldName ? `<div class="text-[11px] text-slate-500 font-normal italic">(${branch.oldName})</div>` : ''}
           </td>
 
-          <td class="p-2 sticky-col-3 master-table-cell">
-            <input type="text" value="${ev.sale||''}" onchange="recordInlineEdit('${ev.id}', 'sale', this.value)" class="w-full bg-transparent border border-transparent hover:border-slate-300 focus:border-sky-500 rounded px-1 text-xs font-medium">
+          <td class="p-1.5 sticky-col-3 master-table-cell">
+            <textarea onchange="recordInlineEdit('${ev.id}', 'sale', this.value)" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'" rows="${Math.max(1, Math.ceil((ev.sale||'').length / 10))}" class="w-full bg-transparent border border-transparent hover:border-slate-300 focus:border-sky-500 rounded px-1 text-xs font-medium resize-none overflow-hidden leading-tight">${ev.sale||''}</textarea>
           </td>
-          <td class="p-2 sticky-col-4 master-table-cell">
-            <input type="text" value="${ev.lead||''}" onchange="recordInlineEdit('${ev.id}', 'lead', this.value)" class="w-full bg-transparent border border-transparent hover:border-slate-300 focus:border-sky-500 rounded px-1 text-xs font-medium">
+          <td class="p-1.5 sticky-col-4 master-table-cell">
+            <textarea onchange="recordInlineEdit('${ev.id}', 'lead', this.value)" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'" rows="${Math.max(1, Math.ceil((ev.lead||'').length / 10))}" class="w-full bg-transparent border border-transparent hover:border-slate-300 focus:border-sky-500 rounded px-1 text-xs font-medium resize-none overflow-hidden leading-tight">${ev.lead||''}</textarea>
           </td>
         `;
 
@@ -2282,22 +2665,35 @@
 
 
           if (masterColFilter === 'all' || masterColFilter === 'book') {
-            bodyHTML += `
-              <!-- CLICK VÀO TÊN CHƯƠNG TRÌNH: MỞ FORM SỬA CHƯƠNG TRÌNH -->
+            if (masterColFilter === 'all') {
+              bodyHTML += `
+              <!-- TÊN CHƯƠNG TRÌNH -->
               <td class="p-2 master-table-cell">
-                <div class="flex items-center gap-1.5">
-                  <input type="text" value="${ev.title||''}" onchange="recordInlineEdit('${ev.id}', 'title', this.value)" class="w-full bg-transparent border border-transparent hover:border-slate-300 focus:border-sky-500 rounded px-1 text-xs font-semibold text-slate-800">
-                  <button type="button" onclick="openCreateEventModalForCurrentSchool('${ev.id}')" title="Mở form chi tiết chương trình" class="text-slate-400 hover:text-sky-600 p-1">
-                    <i class="fa-solid fa-pen-to-square text-xs"></i>
-                  </button>
-                </div>
+                <textarea onchange="recordInlineEdit('${ev.id}', 'title', this.value)" oninput="this.style.height = 'auto'; this.style.height = this.scrollHeight + 'px'" placeholder="Tên chương trình..." rows="${Math.max(2, Math.ceil((ev.title || '').length / 20))}" class="w-full bg-white border border-slate-300 hover:border-sky-400 focus:border-sky-500 rounded-lg p-1.5 text-xs font-semibold text-slate-800 resize-y overflow-hidden leading-tight shadow-sm">${ev.title||''}</textarea>
+              </td>`;
+            }
+            bodyHTML += `
+              <!-- HỌC SINH: SỐ LƯỢNG & SỐ LỚP -->
+              <td class="p-1.5 text-center master-table-cell">
+                <input type="text" value="${branch?.studentsCount || ''}" onchange="updateBranchFieldInline('${currentSchId}', '${currentBrId}', 'studentsCount', this.value)" placeholder="-" class="w-16 text-center bg-transparent border border-transparent hover:border-slate-300 focus:border-sky-500 rounded px-1 text-xs font-semibold text-slate-700">
               </td>
-
+              <td class="p-1.5 text-center master-table-cell cursor-help" title="Cách đặt tên lớp: ${branch?.classNaming || 'Chưa cập nhật'}">
+                <input type="text" value="${branch?.classesCount || ''}" onchange="updateBranchFieldInline('${currentSchId}', '${currentBrId}', 'classesCount', this.value)" placeholder="-" class="w-14 text-center bg-transparent border border-transparent hover:border-slate-300 focus:border-sky-500 rounded px-1 text-xs font-semibold text-sky-700">
+              </td>
+            `;
+            if (masterColFilter === 'all') {
+              bodyHTML += `
               <!-- MC -->
               <td class="p-1.5 master-table-cell">
                 <div class="space-y-0.5">
-                  <input type="text" value="${ev.mc||''}" onchange="recordInlineEdit('${ev.id}', 'mc', this.value)" placeholder="Tên MC..." class="w-full bg-transparent border border-transparent hover:border-slate-300 focus:border-sky-500 rounded px-1 text-xs font-semibold text-slate-800">
-                  <div class="text-[10px] text-slate-500 px-1">Ca: <span class="font-semibold text-sky-700">${ev.mcShift||'Sáng'}</span></div>
+                  <textarea onchange="recordInlineEdit('${ev.id}', 'mc', this.value)" onfocus="this.style.height='auto';this.style.height=this.scrollHeight+'px'" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'" placeholder="Tên MC..." rows="${Math.max(1, Math.ceil((ev.mc||'').length / 9))}" class="w-full min-w-[70px] bg-transparent border border-transparent hover:border-slate-300 focus:border-sky-500 rounded px-1 text-xs font-semibold text-slate-800 resize-none overflow-hidden leading-tight">${ev.mc||''}</textarea>
+                  <div class="text-[10px] text-slate-500 px-1 flex items-center gap-0.5">Ca:
+                    <select onchange="recordInlineEdit('${ev.id}', 'mcShift', this.value)" class="appearance-none bg-transparent font-semibold text-sky-700 cursor-pointer focus:outline-none">
+                      <option value="Sáng" ${(ev.mcShift||'Sáng')==='Sáng'?'selected':''}>Sáng</option>
+                      <option value="Chiều" ${ev.mcShift==='Chiều'?'selected':''}>Chiều</option>
+                      <option value="Tối" ${ev.mcShift==='Tối'?'selected':''}>Tối</option>
+                    </select>
+                  </div>
                 </div>
               </td>
 
@@ -2311,6 +2707,12 @@
               <td class="p-2 text-center master-table-cell">
                 <input type="number" min="0" value="${toiVal}" onchange="recordNestedInlineEdit('${ev.id}', 'ctv', 'toi', this.value)" class="w-10 text-center font-extrabold text-purple-700 bg-transparent border border-transparent hover:border-purple-300 rounded px-0.5">
               </td>
+              <!-- LUỘC BÁNH -->
+              <td class="p-2 text-center master-table-cell">
+                <input type="number" min="0" value="${ev.cookStaff || 0}" onchange="recordInlineEdit('${ev.id}', 'cookStaff', this.value)" class="w-10 text-center font-bold text-amber-700 bg-transparent border border-transparent hover:border-amber-300 rounded px-0.5">
+              </td>`;
+            }
+            bodyHTML += `
 
               <!-- TRẠI, BÀN GIAO (HIỂN THỊ DD/MM ẨN NĂM) & CỔNG HƠI -->
               <td class="p-1.5 master-table-cell">
@@ -2326,6 +2728,13 @@
                 <input type="text" value="${ev.arch||''}" onchange="recordInlineEdit('${ev.id}', 'arch', this.value)" placeholder="Cổng hơi..." class="w-full bg-transparent border border-transparent hover:border-slate-300 focus:border-sky-500 rounded px-1 text-xs">
               </td>
 
+              <!-- TRẠI, BÀN GIAO & CỔNG HƠI -->
+              <td class="p-1.5 master-table-cell border-r border-slate-200">
+                <select onchange="recordInlineEdit('${ev.id}', 'decorAudio', this.value)" class="w-full appearance-none bg-transparent border border-transparent hover:border-slate-300 focus:border-sky-500 rounded px-1 text-xs font-semibold text-slate-700 cursor-pointer">
+                  <option value="Thuê" ${(ev.decorAudio || 'Thuê') === 'Thuê' ? 'selected' : ''}>Thuê</option>
+                  <option value="Của trường" ${ev.decorAudio === 'Của trường' ? 'selected' : ''}>Của trường</option>
+                </select>
+              </td>
               <!-- MEDIA -->
               <td class="p-1 text-center master-table-cell">
                 <button type="button" onclick="recordInlineEdit('${ev.id}', 'mediaQuay', '${isQuay?'Không':'Có'}')" class="px-2 py-1 rounded text-[11px] font-extrabold whitespace-nowrap inline-block transition ${isQuay?'bg-sky-600 text-white shadow-sm':'border border-slate-300 text-slate-400 hover:bg-slate-100'}">
@@ -2384,10 +2793,11 @@
                 </div>
               </td>
 
+              ${masterColFilter === 'all' ? `
               <!-- THI: MỞ RỘNG 280PX VÀ KHÔNG BẺ GÃY CHỮ MỖI MÔN -->
-              <td class="p-1.5 master-table-cell min-w-[280px] cursor-pointer" onclick="openCompetitionModalFromTable('${ev.id}')" title="Ấn vào để chọn danh sách môn thi & số lượng">
+              <td class="p-1.5 master-table-cell min-w-[140px] cursor-pointer" onclick="openCompetitionModalFromTable('${ev.id}')" title="Ấn vào để chọn danh sách môn thi & số lượng">
                 <div class="w-full bg-white border border-slate-300 hover:border-emerald-500 rounded-lg p-2 text-xs font-medium leading-relaxed shadow-sm min-h-[38px] flex items-start justify-between group transition">
-                  <span class="${competitionFormatted ? 'text-slate-800' : 'text-slate-400 italic'}" style="white-space: pre !important;">${competitionFormatted || 'Ấn để chọn môn thi...'}</span>
+                  <span class="${competitionFormatted ? 'text-slate-800' : 'text-slate-400 italic'}" style="white-space: pre-wrap !important;">${competitionFormatted || 'Ấn để chọn môn thi...'}</span>
                   <i class="fa-solid fa-pen-to-square text-[11px] text-slate-400 group-hover:text-emerald-600 ml-2 mt-0.5 flex-shrink-0 transition"></i>
                 </div>
               </td>
@@ -2402,7 +2812,7 @@
 
               <!-- TRÒ CHƠI YÊU CẦU: TEXTAREA VIỀN RÕ RÀNG, TỰ XUỐNG DÒNG, CO GIÃN THEO Ý MUỐN -->
               <td class="p-1.5 master-table-cell min-w-[140px]">
-                <textarea onchange="recordInlineEdit('${ev.id}', 'requestedGames', this.value)" oninput="this.style.height = 'auto'; this.style.height = this.scrollHeight + 'px'" placeholder="Trò chơi..." rows="${reqLines}" class="w-full bg-white border border-slate-300 hover:border-sky-400 focus:border-sky-500 rounded-lg p-1.5 text-xs font-medium whitespace-pre-line resize-y leading-tight shadow-sm">${requestedGamesFormatted}</textarea>
+                <textarea onchange="recordInlineEdit('${ev.id}', 'requestedGames', this.value)" oninput="this.style.height = 'auto'; this.style.height = this.scrollHeight + 'px'" placeholder="Trò chơi..." rows="${Math.max(2, reqLines, Math.ceil((requestedGamesFormatted || '').length / 18))}" class="w-full bg-white border border-slate-300 hover:border-sky-400 focus:border-sky-500 rounded-lg p-1.5 text-xs font-medium whitespace-pre-line resize-y overflow-hidden leading-tight shadow-sm">${requestedGamesFormatted}</textarea>
               </td>
 
               <!-- TRẢ BÁNH & BÁNH TẶNG GV -->
@@ -2413,34 +2823,84 @@
                 </select>
               </td>
               <td class="p-2 master-table-cell"><input type="text" value="${ev.giftCake||''}" onchange="recordInlineEdit('${ev.id}', 'giftCake', this.value)" placeholder="Chưa có" class="w-full bg-transparent border border-transparent hover:border-slate-300 focus:border-sky-500 rounded px-1 text-xs"></td>
-              <td class="p-2 master-table-cell text-xs font-semibold text-slate-700">${ev.decorAudio || 'Thuê'}</td>
+              ` : ''}
             `;
           }
 
           if (masterColFilter === 'hr') {
             bodyHTML += `
-              <td class="p-2 master-table-cell"><input type="text" value="${ev.mc||''}" onchange="recordInlineEdit('${ev.id}', 'mc', this.value)" class="w-full bg-transparent border border-transparent hover:border-slate-300 focus:border-sky-500 rounded px-1 text-xs"></td>
-              <td class="p-2 text-center master-table-cell font-extrabold text-red-600">${sangVal}</td>
-              <td class="p-2 text-center master-table-cell font-extrabold text-blue-700">${chieuVal}</td>
-              <td class="p-2 text-center master-table-cell font-extrabold text-purple-700">${toiVal}</td>
+              <td class="p-1.5 text-center master-table-cell">
+                <input type="text" value="${branch?.studentsCount || ''}" onchange="updateBranchFieldInline('${currentSchId}', '${currentBrId}', 'studentsCount', this.value)" placeholder="-" class="w-16 text-center bg-transparent border border-transparent hover:border-slate-300 focus:border-sky-500 rounded px-1 text-xs font-semibold text-slate-700">
+              </td>
+              <td class="p-1.5 text-center master-table-cell cursor-help" title="Cách đặt tên lớp: ${branch?.classNaming || 'Chưa cập nhật'}">
+                <input type="text" value="${branch?.classesCount || ''}" onchange="updateBranchFieldInline('${currentSchId}', '${currentBrId}', 'classesCount', this.value)" placeholder="-" class="w-14 text-center bg-transparent border border-transparent hover:border-slate-300 focus:border-sky-500 rounded px-1 text-xs font-semibold text-sky-700">
+              </td>
+              <td class="p-1.5 master-table-cell">
+                <div class="space-y-0.5">
+                  <textarea onchange="recordInlineEdit('${ev.id}', 'mc', this.value)" onfocus="this.style.height='auto';this.style.height=this.scrollHeight+'px'" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'" placeholder="Tên MC..." rows="${Math.max(1, Math.ceil((ev.mc||'').length / 9))}" class="w-full min-w-[70px] bg-transparent border border-transparent hover:border-slate-300 focus:border-sky-500 rounded px-1 text-xs font-semibold text-slate-800 resize-none overflow-hidden leading-tight">${ev.mc||''}</textarea>
+                  <div class="text-[10px] text-slate-500 px-1 flex items-center gap-0.5">Ca:
+                    <select onchange="recordInlineEdit('${ev.id}', 'mcShift', this.value)" class="appearance-none bg-transparent font-semibold text-sky-700 cursor-pointer focus:outline-none">
+                      <option value="Sáng" ${(ev.mcShift||'Sáng')==='Sáng'?'selected':''}>Sáng</option>
+                      <option value="Chiều" ${ev.mcShift==='Chiều'?'selected':''}>Chiều</option>
+                      <option value="Tối" ${ev.mcShift==='Tối'?'selected':''}>Tối</option>
+                    </select>
+                  </div>
+                </div>
+              </td>
+              <td class="p-2 text-center master-table-cell"><input type="number" min="0" value="${sangVal}" onchange="recordNestedInlineEdit('${ev.id}', 'ctv', 'sang', this.value)" class="w-10 text-center font-extrabold text-red-600 bg-transparent border border-transparent hover:border-red-300 rounded px-0.5"></td>
+              <td class="p-2 text-center master-table-cell"><input type="number" min="0" value="${chieuVal}" onchange="recordNestedInlineEdit('${ev.id}', 'ctv', 'chieu', this.value)" class="w-10 text-center font-extrabold text-blue-700 bg-transparent border border-transparent hover:border-blue-300 rounded px-0.5"></td>
+              <td class="p-2 text-center master-table-cell"><input type="number" min="0" value="${toiVal}" onchange="recordNestedInlineEdit('${ev.id}', 'ctv', 'toi', this.value)" class="w-10 text-center font-extrabold text-purple-700 bg-transparent border border-transparent hover:border-purple-300 rounded px-0.5"></td>
+              <td class="p-2 text-center master-table-cell"><input type="number" min="0" value="${ev.cookStaff || 0}" onchange="recordInlineEdit('${ev.id}', 'cookStaff', this.value)" class="w-10 text-center font-bold text-amber-700 bg-transparent border border-transparent hover:border-amber-300 rounded px-0.5"></td>
               <td class="p-1 text-center master-table-cell">
                 <button type="button" onclick="recordInlineEdit('${ev.id}', 'mediaQuay', '${isQuay?'Không':'Có'}')" class="px-2 py-1 rounded text-[11px] font-bold whitespace-nowrap inline-block ${isQuay?'bg-sky-600 text-white':'border text-slate-400'}">${isQuay?'Quay':'[ ]'}</button>
               </td>
               <td class="p-1 text-center master-table-cell">
                 <button type="button" onclick="recordInlineEdit('${ev.id}', 'mediaChup', '${isChup?'Không':'Có'}')" class="px-2 py-1 rounded text-[11px] font-bold whitespace-nowrap inline-block ${isChup?'bg-sky-600 text-white':'border text-slate-400'}">${isChup?'Chụp':'[ ]'}</button>
               </td>
-              <td class="p-2 master-table-cell font-medium">${ev.trongQty || ev.trong || '-'}<br><span class="text-[11px] font-semibold text-sky-600">${ev.trongTime || ''}</span></td>
-              <td class="p-2 master-table-cell font-medium">${ev.lanQty || ev.lan || '-'}<br><span class="text-[11px] font-semibold text-sky-600">${ev.lanTime || ''}</span></td>
-              <td class="p-2 master-table-cell font-medium">${ev.xiecQty || ev.xiec || '-'}<br><span class="text-[11px] font-semibold text-sky-600">${ev.xiecTime || ''}</span></td>
-              <td class="p-2 master-table-cell font-medium">${ev.robotQty || ev.robot || '-'}<br><span class="text-[11px] font-semibold text-sky-600">${ev.robotTime || ''}</span></td>
-              <td class="p-2 master-table-cell font-medium">${ev.ongdoQty || '-'}<br><span class="text-[11px] font-semibold text-sky-600">${ev.ongdoTime || ''}</span></td>
-              <td class="p-2 master-table-cell font-medium">${ev.toheQty || '-'}<br><span class="text-[11px] font-semibold text-sky-600">${ev.toheTime || ''}</span></td>
-              <td class="p-2 master-table-cell font-medium">${ev.artisanKhacQty || '-'}<br><span class="text-[11px] font-semibold text-sky-600">${ev.artisanKhacTime || ''}</span></td>
+              <td class="p-1.5 master-table-cell"><div class="space-y-1"><input type="text" value="${ev.trongQty||''}" onchange="recordInlineEdit('${ev.id}', 'trongQty', this.value)" placeholder="SL..." class="w-full bg-transparent border border-transparent hover:border-slate-300 rounded px-1 text-[11px] font-semibold"><input type="text" value="${ev.trongTime||''}" onchange="recordInlineEdit('${ev.id}', 'trongTime', formatEventTime(this.value))" placeholder="Giờ..." class="w-full bg-transparent border border-transparent hover:border-slate-300 rounded px-1 text-[11px] text-sky-700"></div></td>
+              <td class="p-1.5 master-table-cell"><div class="space-y-1"><input type="text" value="${ev.lanQty||''}" onchange="recordInlineEdit('${ev.id}', 'lanQty', this.value)" placeholder="SL..." class="w-full bg-transparent border border-transparent hover:border-slate-300 rounded px-1 text-[11px] font-semibold"><input type="text" value="${ev.lanTime||''}" onchange="recordInlineEdit('${ev.id}', 'lanTime', formatEventTime(this.value))" placeholder="Giờ..." class="w-full bg-transparent border border-transparent hover:border-slate-300 rounded px-1 text-[11px] text-sky-700"></div></td>
+              <td class="p-1.5 master-table-cell"><div class="space-y-1"><input type="text" value="${ev.xiecQty||''}" onchange="recordInlineEdit('${ev.id}', 'xiecQty', this.value)" placeholder="SL..." class="w-full bg-transparent border border-transparent hover:border-slate-300 rounded px-1 text-[11px] font-semibold"><input type="text" value="${ev.xiecTime||''}" onchange="recordInlineEdit('${ev.id}', 'xiecTime', formatEventTime(this.value))" placeholder="Giờ..." class="w-full bg-transparent border border-transparent hover:border-slate-300 rounded px-1 text-[11px] text-sky-700"></div></td>
+              <td class="p-1.5 master-table-cell"><div class="space-y-1"><input type="text" value="${ev.robotQty||''}" onchange="recordInlineEdit('${ev.id}', 'robotQty', this.value)" placeholder="SL..." class="w-full bg-transparent border border-transparent hover:border-slate-300 rounded px-1 text-[11px] font-semibold"><input type="text" value="${ev.robotTime||''}" onchange="recordInlineEdit('${ev.id}', 'robotTime', formatEventTime(this.value))" placeholder="Giờ..." class="w-full bg-transparent border border-transparent hover:border-slate-300 rounded px-1 text-[11px] text-sky-700"></div></td>
+              <td class="p-1.5 master-table-cell"><div class="space-y-1"><input type="text" value="${ev.ongdoQty||''}" onchange="recordInlineEdit('${ev.id}', 'ongdoQty', this.value)" placeholder="SL..." class="w-full bg-transparent border border-transparent hover:border-slate-300 rounded px-1 text-[11px] font-semibold"><input type="text" value="${ev.ongdoTime||''}" onchange="recordInlineEdit('${ev.id}', 'ongdoTime', formatEventTime(this.value))" placeholder="Giờ..." class="w-full bg-transparent border border-transparent hover:border-slate-300 rounded px-1 text-[11px] text-purple-700"></div></td>
+              <td class="p-1.5 master-table-cell"><div class="space-y-1"><input type="text" value="${ev.toheQty||''}" onchange="recordInlineEdit('${ev.id}', 'toheQty', this.value)" placeholder="SL..." class="w-full bg-transparent border border-transparent hover:border-slate-300 rounded px-1 text-[11px] font-semibold"><input type="text" value="${ev.toheTime||''}" onchange="recordInlineEdit('${ev.id}', 'toheTime', formatEventTime(this.value))" placeholder="Giờ..." class="w-full bg-transparent border border-transparent hover:border-slate-300 rounded px-1 text-[11px] text-purple-700"></div></td>
+              <td class="p-1.5 master-table-cell"><div class="space-y-1"><input type="text" value="${ev.artisanKhacQty||''}" onchange="recordInlineEdit('${ev.id}', 'artisanKhacQty', this.value)" placeholder="SL..." class="w-full bg-transparent border border-transparent hover:border-slate-300 rounded px-1 text-[11px] font-semibold"><input type="text" value="${ev.artisanKhacTime||''}" onchange="recordInlineEdit('${ev.id}', 'artisanKhacTime', formatEventTime(this.value))" placeholder="Giờ..." class="w-full bg-transparent border border-transparent hover:border-slate-300 rounded px-1 text-[11px] text-purple-700"></div></td>
             `;
           }
 
           if (masterColFilter === 'all' || masterColFilter === 'setup') {
             bodyHTML += `<td class="p-2 text-center master-table-cell font-semibold">${layoutFileLabel}</td>`;
+            if (masterColFilter === 'setup') {
+              const fac = branch?.facilities || {};
+              const backLedType = fac.stageType || 'Chưa cập nhật';
+              const backLedSize = fac.stageSize || '';
+              const isSchoolFrame = fac.checkinFrame === 'Của trường';
+              const checkinFrameLabel = isSchoolFrame ? 'Khung trường' : 'Khung ABA';
+              const checkinFrameSize = fac.checkinFrameSize || '';
+              const carpetChoice = ev.decorCarpet || 'Không trải';
+              let carpetAreaText = '';
+              if (carpetChoice === 'Trải mặt' || carpetChoice === 'Trải mặt + 1 line lên bậc') {
+                carpetAreaText = fac.stageArea ? `DT mặt: ${fac.stageArea}` : '';
+              } else if (carpetChoice === 'Trải cả bậc') {
+                carpetAreaText = fac.stageCarpetTotalArea ? `Tổng DT cả bậc: ${fac.stageCarpetTotalArea}` : '';
+              }
+              const stageNotes = fac.stageNotes || '';
+
+              bodyHTML += `
+                <td class="p-1.5 master-table-cell">
+                  <input type="text" value="${ev.camp||''}" onchange="recordInlineEdit('${ev.id}', 'camp', this.value)" placeholder="Loại trại..." class="w-full bg-transparent border border-transparent hover:border-slate-300 focus:border-sky-500 rounded px-1 text-xs">
+                </td>
+                <td class="p-1.5 master-table-cell">
+                  <div class="space-y-1">
+                    <input type="text" value="${ev.campHandoverTime||''}" onchange="recordInlineEdit('${ev.id}', 'campHandoverTime', formatEventTime(this.value))" placeholder="Giờ..." class="w-full bg-transparent border border-transparent hover:border-slate-300 focus:border-sky-500 rounded px-1 text-[11px] font-semibold text-slate-800">
+                    <input type="text" value="${formatDayMonthOnly(ev.campHandoverDate)}" onchange="recordInlineEdit('${ev.id}', 'campHandoverDate', this.value)" placeholder="dd/mm" class="w-full bg-transparent border border-transparent hover:border-slate-300 focus:border-sky-500 rounded px-1 text-[11px] font-medium text-sky-700 border-t border-slate-100" title="Ngày bàn giao đầy đủ: ${ev.campHandoverDate||''}">
+                  </div>
+                </td>
+                <td class="p-1.5 master-table-cell">
+                  <input type="text" value="${ev.airGate||''}" onchange="recordInlineEdit('${ev.id}', 'airGate', this.value)" placeholder="Cổng hơi..." class="w-full bg-transparent border border-transparent hover:border-slate-300 focus:border-sky-500 rounded px-1 text-xs">
+                </td>
+                ${renderDecorCellsHTML(ev, branch, currentSchId, currentBrId)}
+              `;
+            }
           }
 
           if (masterColFilter === 'all' || masterColFilter === 'design') {
@@ -2449,6 +2909,7 @@
               : `<span class="text-slate-400 italic">Chưa có</span>`;
 
             bodyHTML += `
+              ${masterColFilter === 'design' ? renderDecorCellsHTML(ev, branch, currentSchId, currentBrId) : ''}
               <td class="p-2 text-center master-table-cell font-medium">${designFileLabel}</td>
               <td class="p-2 text-center master-table-cell font-semibold">${programFileLabel}</td>
             `;
@@ -2529,12 +2990,19 @@
     }
 
     function saveMasterChanges() {
-      saveDatabaseToLocal();
+      const syncSch = db.schools.find(s => s.id === editingSchoolId);
+    const syncBr = syncSch?.branches?.find(b => b.id === editingBranchId);
+    if (syncBr) {
+      syncBr.classesCount = safeGetVal('event-branch-classes');
+      syncBr.studentsCount = safeGetVal('event-branch-students');
+      syncBr.classNaming = safeGetVal('event-branch-class-naming');
+    }
+    saveDatabaseToLocal();
       masterTableDirty = false;
       undoStack = [];
       redoStack = [];
       updateMasterSaveButtonsState();
-      alert("Đã lưu toàn bộ thay đổi trên bảng tổng hợp!");
+      showAppAlert("Đã lưu toàn bộ thay đổi trên bảng tổng hợp!", "success", "Lưu Thành Công");
     }
 
     function discardMasterChanges() {
@@ -2574,24 +3042,28 @@
       let offset = firstDayOfWeek === 0 ? 6 : firstDayOfWeek - 1;
 
       for (let i = 0; i < offset; i++) {
-        grid.innerHTML += `<div class="bg-slate-50/50 rounded-xl min-h-[90px]"></div>`;
+        grid.innerHTML += `<div class="bg-slate-50/50 rounded-lg md:rounded-xl min-h-[54px] md:min-h-[100px]"></div>`;
       }
+
+      const todayNow = new Date();
+      const todayStr = `${todayNow.getFullYear()}-${String(todayNow.getMonth() + 1).padStart(2, '0')}-${String(todayNow.getDate()).padStart(2, '0')}`;
 
       for (let day = 1; day <= daysInMonth; day++) {
         const dateStr = `${quickCalendarYear}-${String(quickCalendarMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const isToday = dateStr === todayStr;
         const dayEvents = db.events.filter(e => e.date === dateStr);
 
         let eventsHTML = dayEvents.map(ev => {
           const sch = db.schools.find(s => s.id === ev.schoolId);
           const br = sch ? sch.branches.find(b => b.id === ev.branchId) : null;
-          return `<div class="text-[10px] p-1 bg-sky-100 text-sky-900 rounded font-semibold truncate">${sch?sch.name:''} - ${br?br.name:''}</div>`;
+          return `<div class="text-[8px] md:text-[10px] p-0.5 md:p-1 bg-sky-100 text-sky-900 rounded font-semibold truncate">${sch?sch.name:''} - ${br?br.name:''}</div>`;
         }).join('');
 
         grid.innerHTML += `
-          <div onclick="openQuickBookingModal('${dateStr}')" class="min-h-[100px] p-2 rounded-xl border bg-white hover:bg-sky-50/50 cursor-pointer transition flex flex-col justify-between">
-            <div class="flex justify-between font-bold text-xs"><span>${day}</span><span class="text-slate-400">${day}/${quickCalendarMonth + 1}</span></div>
-            <div class="space-y-1 my-1 overflow-y-auto max-h-[60px]">${eventsHTML}</div>
-            <div class="text-right text-[10px] font-bold text-sky-600">${dayEvents.length ? `${dayEvents.length} lịch` : 'Trống'}</div>
+          <div onclick="openQuickBookingModal('${dateStr}')" class="min-h-[54px] md:min-h-[100px] p-1 md:p-2 rounded-lg md:rounded-xl border ${isToday ? 'bg-amber-50 border-amber-300' : 'bg-white'} hover:bg-sky-50/50 cursor-pointer transition flex flex-col justify-between">
+            <div class="flex justify-between font-bold text-[10px] md:text-xs"><span>${day}</span><span class="hidden md:inline text-slate-400">${day}/${quickCalendarMonth + 1}</span></div>
+            <div class="space-y-0.5 md:space-y-1 my-0.5 md:my-1 overflow-y-auto max-h-[26px] md:max-h-[60px]">${eventsHTML}</div>
+            <div class="text-right text-[8px] md:text-[10px] font-bold text-sky-600">${dayEvents.length ? `${dayEvents.length} lịch` : '<span class="hidden md:inline">Trống</span>'}</div>
           </div>
         `;
       }
@@ -2604,40 +3076,81 @@
       selectedQuickBookingDate = dateStr;
       document.getElementById('quick-booking-date-label').innerText = `Ngày chọn: ${dateStr.split('-').reverse().join('/')}`;
       document.getElementById('quick-school-name').value = '';
-      document.getElementById('quick-booking-branches-list').innerHTML = `<p class="text-xs text-slate-400 italic">Vui lòng nhập hoặc chọn trường...</p>`;
+      document.getElementById('quick-branch-select').innerHTML = `<option value="">-- Vui lòng chọn trường trước --</option>`;
       selectedQuickSchoolObj = null;
+      toggleQuickBookingAddForm(false);
+      renderQuickBookingDayEvents();
       openModal('modal-quick-booking');
+    }
+
+    function toggleQuickBookingAddForm(show) {
+      const form = document.getElementById('quick-booking-add-form');
+      const saveBtn = document.getElementById('btn-save-quick-booking');
+      if (form) form.classList.toggle('hidden', !show);
+      if (saveBtn) saveBtn.classList.toggle('hidden', !show);
+    }
+
+    function renderQuickBookingDayEvents() {
+      const container = document.getElementById('quick-booking-day-events');
+      if (!container) return;
+      const dayEvents = db.events.filter(e => e.date === selectedQuickBookingDate);
+      if (dayEvents.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-400 italic py-2">Chưa có chương trình nào trong ngày này.</p>`;
+        return;
+      }
+      container.innerHTML = dayEvents.map(ev => {
+        const sch = db.schools.find(s => s.id === ev.schoolId);
+        const br = sch?.branches?.find(b => b.id === ev.branchId);
+        return `
+          <div onclick="closeModal('modal-quick-booking'); openCreateEventModalForCurrentSchool('${ev.id}');" class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm flex items-center justify-between gap-2 cursor-pointer hover:bg-sky-50/70 transition" title="Ấn để mở chi tiết chương trình">
+            <div>
+              <div class="text-xs font-bold text-sky-800">${sch?.name || 'Trường'} — <span class="text-slate-600">${br?.name || 'Phân hiệu'}</span></div>
+              <div class="text-[11px] text-slate-500 mt-0.5">${ev.title || 'Chưa đặt tên'}</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 font-bold text-[11px] flex-shrink-0">${ev.session || 'Cả ngày'}</span>
+          </div>
+        `;
+      }).join('');
     }
 
     function handleQuickSchoolSearch(query) {
       const sugContainer = document.getElementById('quick-school-suggestions');
-      if (!query.trim()) { sugContainer.classList.add('hidden'); return; }
+      const q = (query || '').trim().toLowerCase();
 
-      const matches = db.schools.filter(s => s.name.toLowerCase().includes(query.toLowerCase()));
-      if (matches.length === 0) {
+      const items = [];
+      db.schools.forEach(s => {
+        (s.branches || []).forEach(b => {
+          const fullLabel = `${s.name} - ${b.name}`;
+          if (!q || fullLabel.toLowerCase().includes(q)) {
+            items.push({ sch: s, br: b });
+          }
+        });
+      });
+
+      if (items.length === 0 && q) {
         sugContainer.innerHTML = `
-          <div class="p-3 text-xs text-slate-500 hover:bg-sky-50 cursor-pointer flex items-center gap-1.5" onclick="selectQuickSchoolNew('${query}')">
+          <div class="p-3 text-xs text-slate-500 hover:bg-sky-50 cursor-pointer flex items-center gap-1.5" onclick="selectQuickSchoolNew('${query.trim()}')">
             <i class="fa-solid fa-plus-circle text-sky-600"></i>
-            <span>Tạo mới trường: <strong>${query}</strong></span>
+            <span>Tạo mới trường: <strong>${query.trim()}</strong></span>
           </div>
         `;
       } else {
-        sugContainer.innerHTML = matches.map(s => `
-          <div class="p-2.5 text-xs text-slate-700 hover:bg-sky-50 cursor-pointer border-b font-medium" onclick="selectQuickSchoolExisting('${s.id}')">
-            ${s.name} (${s.branches.length} phân hiệu)
+        sugContainer.innerHTML = items.map(item => `
+          <div class="p-2.5 text-xs text-slate-700 hover:bg-sky-50 cursor-pointer border-b font-medium" onclick="selectQuickSchoolExisting('${item.sch.id}', '${item.br.id}')">
+            <span class="font-bold text-sky-800">${item.sch.name}</span> — <span class="text-slate-600">${item.br.name}</span>
           </div>
         `).join('');
       }
       sugContainer.classList.remove('hidden');
     }
 
-    function selectQuickSchoolExisting(schId) {
+    function selectQuickSchoolExisting(schId, brId) {
       const sch = db.schools.find(s => s.id === schId);
       if (!sch) return;
       selectedQuickSchoolObj = sch;
       document.getElementById('quick-school-name').value = sch.name;
       document.getElementById('quick-school-suggestions').classList.add('hidden');
-      renderQuickBookingBranchesList();
+      renderQuickBookingBranchesList(brId);
     }
 
     function selectQuickSchoolNew(name) {
@@ -2648,33 +3161,48 @@
         branches: [{ id: 'br_' + Date.now(), name: 'Trường Chính', isMain: true }]
       };
       db.schools.push(newSch);
-      saveDatabaseToLocal();
+      const syncSch = db.schools.find(s => s.id === editingSchoolId);
+    const syncBr = syncSch?.branches?.find(b => b.id === editingBranchId);
+    if (syncBr) {
+      syncBr.classesCount = safeGetVal('event-branch-classes');
+      syncBr.studentsCount = safeGetVal('event-branch-students');
+      syncBr.classNaming = safeGetVal('event-branch-class-naming');
+    }
+    saveDatabaseToLocal();
       selectedQuickSchoolObj = newSch;
       document.getElementById('quick-school-name').value = name;
       document.getElementById('quick-school-suggestions').classList.add('hidden');
       renderQuickBookingBranchesList();
     }
 
-    function renderQuickBookingBranchesList() {
-      const container = document.getElementById('quick-booking-branches-list');
-      if (!selectedQuickSchoolObj) return;
+    function renderQuickBookingBranchesList(selectedBrId) {
+      const selectEl = document.getElementById('quick-branch-select');
+      if (!selectEl || !selectedQuickSchoolObj) return;
+      selectEl.innerHTML = (selectedQuickSchoolObj.branches || []).map(br =>
+        `<option value="${br.id}" ${br.id === selectedBrId ? 'selected' : ''}>${br.name}${br.isMain ? ' (Trường chính)' : ''}</option>`
+      ).join('');
+      loadQuickBranchInfo();
+    }
 
-      container.innerHTML = selectedQuickSchoolObj.branches.map(br => `
-        <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm space-y-2">
-          <div class="flex items-center justify-between">
-            <label class="flex items-center gap-2 cursor-pointer font-bold text-xs text-slate-800">
-              <input type="checkbox" id="qb_cb_${br.id}" data-branch-id="${br.id}" onchange="handleQuickBranchCheckboxChange('${br.id}', this.checked)" class="quick-branch-cb w-4 h-4 text-sky-600 rounded">
-              <span>${br.name} ${br.isMain ? '(Trường chính)' : ''}</span>
-            </label>
-          </div>
-          <div class="flex items-center gap-3 pl-6 text-xs">
-            <span class="text-slate-500 font-semibold">Buổi:</span>
-            <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="session_${br.id}" value="Cả ngày" onchange="handleQuickShiftRadioChange('${br.id}')"> Cả ngày</label>
-            <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="session_${br.id}" value="Sáng" onchange="handleQuickShiftRadioChange('${br.id}')"> Sáng</label>
-            <label class="flex items-center gap-1 cursor-pointer"><input type="radio" name="session_${br.id}" value="Chiều" onchange="handleQuickShiftRadioChange('${br.id}')"> Chiều</label>
-          </div>
-        </div>
-      `).join('');
+    function loadQuickBranchInfo() {
+      if (!selectedQuickSchoolObj) return;
+      const brId = document.getElementById('quick-branch-select')?.value;
+      const br = selectedQuickSchoolObj.branches.find(b => b.id === brId);
+      document.getElementById('quick-branch-students').value = br?.studentsCount || '';
+      document.getElementById('quick-branch-classes').value = br?.classesCount || '';
+      document.getElementById('quick-branch-class-naming').value = br?.classNaming || '';
+    }
+
+    function saveQuickBranchInfo() {
+      if (!selectedQuickSchoolObj) return;
+      const brId = document.getElementById('quick-branch-select')?.value;
+      const br = selectedQuickSchoolObj.branches.find(b => b.id === brId);
+      if (!br) return;
+      br.studentsCount = document.getElementById('quick-branch-students').value;
+      br.classesCount = document.getElementById('quick-branch-classes').value;
+      br.classNaming = document.getElementById('quick-branch-class-naming').value;
+      saveDatabaseToLocal();
+      renderMasterTable();
     }
 
     function handleQuickShiftRadioChange(branchId) {
@@ -2690,42 +3218,35 @@
     }
 
     function submitQuickBooking() {
-      if (!selectedQuickSchoolObj) { alert("Vui lòng chọn trường."); return; }
-      const selectedCbs = document.querySelectorAll('.quick-branch-cb:checked');
-      if (selectedCbs.length === 0) { alert("Vui lòng chọn ít nhất 1 Phân hiệu!"); return; }
+      if (!selectedQuickSchoolObj) { alert("Vui lòng chọn hoặc tạo trường!"); return; }
+      const brId = document.getElementById('quick-branch-select')?.value;
+      const br = selectedQuickSchoolObj.branches.find(b => b.id === brId);
+      if (!br) { alert("Vui lòng chọn phân hiệu!"); return; }
 
-      let summaryList = [];
-      selectedCbs.forEach(cb => {
-        const brId = cb.getAttribute('data-branch-id');
-        const br = selectedQuickSchoolObj.branches.find(b => b.id === brId);
-        const selectedShift = document.querySelector(`input[name="session_${brId}"]:checked`);
-        const sessionVal = selectedShift ? selectedShift.value : 'Cả ngày';
-
-        const newEv = {
-          id: 'ev_' + Date.now() + '_' + Math.random().toString(36).substr(2,3),
-          schoolId: selectedQuickSchoolObj.id,
-          branchId: brId,
-          category: 'Sự kiện',
-          subType: 'Lễ hội bánh chưng',
-          date: selectedQuickBookingDate,
-          session: sessionVal,
-          title: `Chương trình ${selectedQuickSchoolObj.name} (${br.name})`,
-          sale: ''
-        };
-        db.events.push(newEv);
-        summaryList.push(`${br.name} (${sessionVal})`);
-      });
-
+      const sessionVal = document.querySelector('input[name="quick-session-radio"]:checked')?.value || 'Cả ngày';
+      const newEv = {
+        id: 'ev_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4),
+        schoolId: selectedQuickSchoolObj.id,
+        branchId: brId,
+        category: 'Sự kiện',
+        subType: 'Lễ hội bánh chưng',
+        date: selectedQuickBookingDate,
+        session: sessionVal,
+        title: `Chương trình ${selectedQuickSchoolObj.name} (${br.name})`,
+        sale: ''
+      };
+      db.events.push(newEv);
       saveDatabaseToLocal();
-      closeModal('modal-quick-booking');
+      renderQuickBookingDayEvents();
+      toggleQuickBookingAddForm(false);
       renderQuickCalendar();
       renderMasterTable();
 
       showConfirmModal(
         "Xác Nhận Đặt Lịch",
-        `Đã lưu đặt lịch thành công!\n\nBạn có muốn điền ngay thông tin chi tiết của trường không?`,
-        function() { openEditSchoolDetails(selectedQuickSchoolObj.id, selectedQuickSchoolObj.branches[0].id); },
-        function() { requestTabSwitch('master'); }
+        `Đã lưu đặt lịch thành công cho ${selectedQuickSchoolObj.name} - ${br.name} (${sessionVal})!\n\nBạn có muốn điền ngay thông tin chi tiết của trường không?`,
+        function() { closeModal('modal-quick-booking'); openEditSchoolDetails(selectedQuickSchoolObj.id, br.id); },
+        function() { closeModal('modal-quick-booking'); requestTabSwitch('master'); }
       );
     }
 
@@ -2752,7 +3273,14 @@
         renderStackedBranchCards();
       } else if (addBranchContext === 'quick_booking') {
         selectedQuickSchoolObj.branches.push({ id: 'br_' + Date.now(), name: name, isMain: false });
-        saveDatabaseToLocal();
+        const syncSch = db.schools.find(s => s.id === editingSchoolId);
+    const syncBr = syncSch?.branches?.find(b => b.id === editingBranchId);
+    if (syncBr) {
+      syncBr.classesCount = safeGetVal('event-branch-classes');
+      syncBr.studentsCount = safeGetVal('event-branch-students');
+      syncBr.classNaming = safeGetVal('event-branch-class-naming');
+    }
+    saveDatabaseToLocal();
         renderQuickBookingBranchesList();
       }
 
@@ -2764,7 +3292,13 @@
       const container = document.getElementById('schools-list-container');
       const searchVal = (document.getElementById('school-search-input')?.value || '').toLowerCase();
 
-      let filtered = db.schools.filter(s => s.name.toLowerCase().includes(searchVal));
+      let filtered = db.schools.filter(s =>
+        s.name.toLowerCase().includes(searchVal) ||
+        (s.branches || []).some(b =>
+          (b.name || '').toLowerCase().includes(searchVal) ||
+          (b.oldName || '').toLowerCase().includes(searchVal)
+        )
+      );
       if (filtered.length === 0) {
         container.innerHTML = `<div class="col-span-full text-center p-8 text-slate-400 italic">Không tìm thấy trường phù hợp...</div>`;
         return;
@@ -2773,20 +3307,138 @@
       container.innerHTML = filtered.map(sch => `
         <div class="glass-card rounded-2xl p-4 border border-slate-200/80 shadow-md hover:shadow-lg transition space-y-3">
           <div class="flex items-start justify-between">
-            <h3 class="font-bold text-slate-800 text-sm leading-snug">${sch.name}</h3>
+            <h3 onclick="openSchoolOverviewModal('${sch.id}')" class="font-bold text-slate-800 text-sm leading-snug cursor-pointer hover:text-sky-700 hover:underline">${sch.name}</h3>
             <button onclick="deleteSchool('${sch.id}')" title="Xóa trường" class="text-slate-400 hover:text-rose-600 p-1"><i class="fa-solid fa-trash-can text-xs"></i></button>
           </div>
           <div class="space-y-1.5 pt-1">
-            <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Phân hiệu:</span>
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Phân hiệu:</span>
+              <button type="button" onclick="addBranchToSchool('${sch.id}')" class="text-[11px] font-bold text-sky-600 hover:text-sky-700 flex items-center gap-0.5">
+                <i class="fa-solid fa-plus text-[9px]"></i> Thêm phân hiệu
+              </button>
+            </div>
             ${sch.branches.map(br => `
-              <div onclick="openEditSchoolDetails('${sch.id}', '${br.id}')" class="p-2 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200 flex items-center justify-between cursor-pointer text-xs font-semibold text-slate-700 hover:text-sky-700 transition">
-                <span><i class="fa-solid fa-building-columns text-slate-400 mr-1.5"></i>${br.name}</span>
-                <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+              <div onclick="openEditSchoolDetails('${sch.id}', '${br.id}')" class="p-2 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200 flex items-center justify-between cursor-pointer text-xs font-semibold text-slate-700 hover:text-sky-700 transition group">
+                <span><i class="fa-solid fa-building-columns text-slate-400 mr-1.5"></i>${br.name}${br.oldName ? ` <span class="font-normal italic text-slate-500">(${br.oldName})</span>` : ''}</span>
+                <div class="flex items-center gap-1">
+                  <button type="button" onclick="renameBranchInSchool('${sch.id}', '${br.id}', event)" title="Sửa tên phân hiệu" class="text-slate-400 hover:text-sky-600 p-1"><i class="fa-solid fa-pen text-[10px]"></i></button>
+                  <button type="button" onclick="deleteBranchInSchool('${sch.id}', '${br.id}', event)" title="Xóa phân hiệu" class="text-slate-400 hover:text-rose-600 p-1"><i class="fa-solid fa-trash-can text-[10px]"></i></button>
+                  <i class="fa-solid fa-chevron-right text-[10px] text-slate-400 ml-0.5"></i>
+                </div>
               </div>
             `).join('')}
           </div>
         </div>
       `).join('');
+    }
+
+    function openSchoolOverviewModal(schId) {
+      const sch = db.schools.find(s => s.id === schId);
+      if (!sch) return;
+      document.getElementById('school-overview-title').innerHTML = `<i class="fa-solid fa-school text-sky-600"></i> <span>${sch.name}</span>`;
+      const addBtn = document.getElementById('btn-overview-add-branch');
+      if (addBtn) addBtn.onclick = () => { addBranchToSchool(sch.id); openSchoolOverviewModal(sch.id); };
+      const container = document.getElementById('school-overview-branches');
+      container.innerHTML = (sch.branches || []).map(br => `
+        <div onclick="closeModal('modal-school-overview'); openEditSchoolDetails('${sch.id}', '${br.id}');" class="p-3 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200 flex items-center justify-between cursor-pointer text-xs font-semibold text-slate-700 hover:text-sky-700 transition">
+          <span><i class="fa-solid fa-building-columns text-slate-400 mr-1.5"></i>${br.name}${br.oldName ? ` <span class="font-normal italic text-slate-500">(${br.oldName})</span>` : ''}</span>
+          <div class="flex items-center gap-1">
+            <button type="button" onclick="renameBranchInSchool('${sch.id}', '${br.id}', event); openSchoolOverviewModal('${sch.id}');" title="Sửa tên phân hiệu" class="text-slate-400 hover:text-sky-600 p-1"><i class="fa-solid fa-pen text-[10px]"></i></button>
+            <button type="button" onclick="deleteBranchInSchool('${sch.id}', '${br.id}', event); openSchoolOverviewModal('${sch.id}');" title="Xóa phân hiệu" class="text-slate-400 hover:text-rose-600 p-1"><i class="fa-solid fa-trash-can text-[10px]"></i></button>
+            <i class="fa-solid fa-chevron-right text-[10px] text-slate-400 ml-0.5"></i>
+          </div>
+        </div>
+      `).join('');
+      openModal('modal-school-overview');
+    }
+
+    function showAppAlert(msg, type = 'success', title = 'Thông Báo') {
+      const iconEl = document.getElementById('app-alert-icon');
+      if (iconEl) {
+        iconEl.className = type === 'error'
+          ? 'w-12 h-12 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto text-xl'
+          : 'w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-xl';
+        iconEl.innerHTML = type === 'error'
+          ? '<i class="fa-solid fa-circle-exclamation"></i>'
+          : '<i class="fa-solid fa-circle-check"></i>';
+      }
+      document.getElementById('app-alert-title').textContent = title;
+      document.getElementById('app-alert-msg').textContent = msg;
+      openModal('modal-app-alert');
+    }
+
+    function showAppPrompt(title, defaultVal, onConfirm, isPassword = false) {
+      document.getElementById('app-prompt-title').textContent = title;
+      const inp = document.getElementById('app-prompt-input');
+      inp.type = isPassword ? 'password' : 'text';
+      inp.value = defaultVal || '';
+      const okBtn = document.getElementById('app-prompt-ok');
+      okBtn.onclick = () => {
+        const val = inp.value;
+        closeModal('modal-app-prompt');
+        if (onConfirm) onConfirm(val);
+      };
+      inp.onkeydown = (e) => {
+        if (e.key === 'Enter') okBtn.click();
+      };
+      openModal('modal-app-prompt');
+      setTimeout(() => { inp.focus(); inp.select(); }, 50);
+    }
+
+    function addBranchToSchool(schId) {
+      const sch = db.schools.find(s => s.id === schId);
+      if (!sch) return;
+      showAppPrompt('Nhập tên phân hiệu mới:', '', (name) => {
+        if (!name || !name.trim()) return;
+        sch.branches.push({ id: 'br_' + Date.now(), name: name.trim(), isMain: false });
+        saveDatabaseToLocal();
+        renderSchoolsDirectory();
+        if (!document.getElementById('modal-school-overview').classList.contains('hidden')) {
+          openSchoolOverviewModal(schId);
+        }
+      });
+    }
+
+    function renameBranchInSchool(schId, brId, e) {
+      if (e) e.stopPropagation();
+      const sch = db.schools.find(s => s.id === schId);
+      const br = sch?.branches?.find(b => b.id === brId);
+      if (!br) return;
+      showAppPrompt('Sửa tên phân hiệu:', br.name, (newName) => {
+        if (!newName || !newName.trim()) return;
+        br.name = newName.trim();
+        saveDatabaseToLocal();
+        renderSchoolsDirectory();
+        renderMasterTable();
+        if (!document.getElementById('modal-school-overview').classList.contains('hidden')) {
+          openSchoolOverviewModal(schId);
+        }
+      });
+    }
+
+    function deleteBranchInSchool(schId, brId, e) {
+      if (e) e.stopPropagation();
+      const sch = db.schools.find(s => s.id === schId);
+      if (!sch) return;
+      if (sch.branches.length <= 1) {
+        showAppAlert('Không thể xóa phân hiệu duy nhất của trường!', 'error', 'Không Thể Xóa');
+        return;
+      }
+      showAppPrompt('Nhập mật mã 8888 để xác nhận xóa phân hiệu:', '', (pwd) => {
+        if (pwd !== '8888') {
+          showAppAlert('Mật mã không đúng! Không thể xóa phân hiệu.', 'error', 'Sai Mật Mã');
+          return;
+        }
+        sch.branches = sch.branches.filter(b => b.id !== brId);
+        db.events = db.events.filter(ev => !(ev.schoolId === schId && ev.branchId === brId));
+        saveDatabaseToLocal();
+        renderSchoolsDirectory();
+        renderMasterTable();
+        renderQuickCalendar();
+        if (!document.getElementById('modal-school-overview').classList.contains('hidden')) {
+          openSchoolOverviewModal(schId);
+        }
+      }, true);
     }
 
     let tempBranchCards = [];
@@ -2833,7 +3485,14 @@
         ]
       };
       db.schools.push(newSchool);
-      saveDatabaseToLocal();
+      const syncSch = db.schools.find(s => s.id === editingSchoolId);
+    const syncBr = syncSch?.branches?.find(b => b.id === editingBranchId);
+    if (syncBr) {
+      syncBr.classesCount = safeGetVal('event-branch-classes');
+      syncBr.studentsCount = safeGetVal('event-branch-students');
+      syncBr.classNaming = safeGetVal('event-branch-class-naming');
+    }
+    saveDatabaseToLocal();
       closeModal('modal-create-school');
       renderSchoolsList();
 
@@ -2844,7 +3503,14 @@
       showConfirmModal("Xóa Trường", "Bạn có chắc chắn muốn xóa toàn bộ thông tin trường này không?", function() {
         db.schools = db.schools.filter(s => s.id !== schId);
         db.events = db.events.filter(e => e.schoolId !== schId);
-        saveDatabaseToLocal();
+        const syncSch = db.schools.find(s => s.id === editingSchoolId);
+    const syncBr = syncSch?.branches?.find(b => b.id === editingBranchId);
+    if (syncBr) {
+      syncBr.classesCount = safeGetVal('event-branch-classes');
+      syncBr.studentsCount = safeGetVal('event-branch-students');
+      syncBr.classNaming = safeGetVal('event-branch-class-naming');
+    }
+    saveDatabaseToLocal();
         renderSchoolsList();
         renderMasterTable();
       });
@@ -2882,6 +3548,8 @@
       safeSetVal('school-principal-hobby', p.hobby);
       safeSetVal('school-principal-color', p.color);
 
+      safeSetVal('school-old-name', br.oldName);
+      renderOtherContacts(br.otherContacts || []);
       safeSetVal('school-address', br.address);
       safeSetVal('school-map-link', br.mapUrl);
       safeSetVal('school-students-count', br.studentsCount);
@@ -2938,6 +3606,26 @@
       document.getElementById('modal-edit-school-details').classList.remove('hidden');
     }
 
+    function syncEventSchoolAudio() {
+      const sch = db.schools.find(s => s.id === editingSchoolId);
+      const br = sch?.branches?.find(b => b.id === editingBranchId);
+      if (!br) return;
+      if (!br.facilities) br.facilities = {};
+      br.facilities.stageAudio = document.getElementById('event-school-audio-status')?.value || 'Không có';
+      saveDatabaseToLocal();
+    }
+
+    function syncEventStageFacility() {
+      const sch = db.schools.find(s => s.id === editingSchoolId);
+      const br = sch?.branches?.find(b => b.id === editingBranchId);
+      if (!br) return;
+      if (!br.facilities) br.facilities = {};
+      br.facilities.stageType = document.getElementById('event-decor-stage-type')?.value || 'Màn LED';
+      br.facilities.stageSize = document.getElementById('event-decor-stage-size')?.value || '';
+      saveDatabaseToLocal();
+      renderMasterTable();
+    }
+
     function updateEventDecorInfo() {
       const sch = db.schools.find(s => s.id === editingSchoolId);
       const br = sch?.branches?.find(b => b.id === editingBranchId);
@@ -2945,12 +3633,10 @@
       const checkinPhotos = br?.photos?.checkin || [];
 
       // 1. Backdrop / LED
-      const backdropEl = document.getElementById('event-decor-backdrop-info');
-      if (backdropEl) {
-        const sType = fac.stageType || 'Chưa cập nhật';
-        const sSize = fac.stageSize || 'Chưa có kích thước';
-        backdropEl.textContent = `${sType} — Kích thước: ${sSize}`;
-      }
+      const stageTypeEl = document.getElementById('event-decor-stage-type');
+      const stageSizeEl = document.getElementById('event-decor-stage-size');
+      if (stageTypeEl) stageTypeEl.value = fac.stageType || 'Màn LED';
+      if (stageSizeEl) stageSizeEl.value = fac.stageSize || '';
 
       // 2. Cánh gà
       const wingsVal = document.getElementById('event-decor-wings')?.value || 'Cánh gà mẫu chung';
@@ -2960,15 +3646,15 @@
         const curtainWings = fac.stageCurtainWingsCombo || 'Không';
         let html = `<div>• Chiều cao mái che: <b>${roofH}</b></div><div>• Cửa che led/Cánh gà: <b>${curtainWings}</b></div>`;
         if (wingsVal === 'Cánh gà mẫu riêng') {
-          html += `<div>• Kích thước cửa che led/cánh gà: <b>${fac.stageComboSize || 'Chưa cập nhật'}</b></div>`;
+          html += `<div>• Kích thước: <b>${fac.stageComboSize || 'Chưa cập nhật'}</b></div>`;
         }
         wingsEl.innerHTML = html;
       }
 
       // 3. Âm thanh
-      const audioEl = document.getElementById('event-decor-audio-info');
-      if (audioEl) {
-        audioEl.innerHTML = `• Âm thanh của trường: <b>${fac.stageAudio || 'Chưa cập nhật'}</b>`;
+      const schoolAudioEl = document.getElementById('event-school-audio-status');
+      if (schoolAudioEl) {
+        schoolAudioEl.value = fac.stageAudio || 'Không có';
       }
 
       // 4. Trải thảm sân khấu
@@ -2983,7 +3669,7 @@
         } else if (carpetVal === 'Trải mặt + 1 line lên bậc') {
           html = `<div>• Diện tích sân khấu: <b>${fac.stageArea || 'Chưa cập nhật'}</b></div><div>• Số lượng bậc: <b>${fac.stageSteps || 'Chưa cập nhật'}</b></div><div>• Ghi chú sân khấu: <b>${fac.stageNotes || 'Không có'}</b></div>`;
         } else if (carpetVal === 'Trải cả bậc') {
-          html = `<div>• Diện tích sân khấu: <b>${fac.stageArea || 'Chưa cập nhật'}</b></div><div>• Số lượng bậc: <b>${fac.stageSteps || 'Chưa cập nhật'}</b></div><div>• Tổng DT trải thảm cả bậc: <b>${fac.stageCarpetTotalArea || 'Chưa cập nhật'}</b></div><div>• Ghi chú sân khấu: <b>${fac.stageNotes || 'Không có'}</b></div>`;
+          html = `<div>• Diện tích sân khấu: <b>${fac.stageArea || 'Chưa cập nhật'}</b></div><div>• Số lượng bậc: <b>${fac.stageSteps || 'Chưa cập nhật'}</b></div><div>• Tổng DT thảm cả bậc: <b>${fac.stageCarpetTotalArea || 'Chưa cập nhật'}</b></div><div>• Ghi chú sân khấu: <b>${fac.stageNotes || 'Không có'}</b></div>`;
         }
         carpetEl.innerHTML = html;
       }
@@ -3012,7 +3698,9 @@
     function toggleEventCategoryFields(cat) {
       const elSuKien = document.getElementById('event-fields-sukien');
       const elDanGoai = document.getElementById('event-fields-dangoai');
+      const elSubTypeWrap = document.getElementById('event-sub-type-wrap');
       if (elSuKien) elSuKien.classList.toggle('hidden', cat !== 'Sự kiện');
+      if (elSubTypeWrap) elSubTypeWrap.classList.toggle('hidden', cat !== 'Sự kiện');
       if (elDanGoai) elDanGoai.classList.toggle('hidden', cat !== 'Dã ngoại');
     }
 
@@ -3070,6 +3758,8 @@
           color: document.getElementById('school-principal-color').value
         };
 
+        br.oldName = document.getElementById('school-old-name').value;
+        br.otherContacts = collectOtherContacts();
         br.address = document.getElementById('school-address').value;
         br.mapUrl = document.getElementById('school-map-link').value;
         br.studentsCount = document.getElementById('school-students-count').value;
@@ -3110,7 +3800,14 @@
         };
 
         br.photos = currentPhotosBuffer;
-        saveDatabaseToLocal();
+        const syncSch = db.schools.find(s => s.id === editingSchoolId);
+    const syncBr = syncSch?.branches?.find(b => b.id === editingBranchId);
+    if (syncBr) {
+      syncBr.classesCount = safeGetVal('event-branch-classes');
+      syncBr.studentsCount = safeGetVal('event-branch-students');
+      syncBr.classNaming = safeGetVal('event-branch-class-naming');
+    }
+    saveDatabaseToLocal();
 
         isFormDirty = false;
         updateUnsavedBadgeState();
@@ -3213,6 +3910,19 @@
     function renderBranchEventsList(schId, branchId) {
       const container = document.getElementById('branch-events-list-container');
       const events = db.events.filter(e => e.schoolId === schId && e.branchId === branchId);
+      const latestCard = document.getElementById('school-latest-event-card');
+      if (latestCard) {
+        if (events.length > 0) {
+          const sorted = [...events].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+          const latest = sorted[0];
+          document.getElementById('school-latest-event-title').textContent = latest.title || 'Chưa đặt tên';
+          document.getElementById('school-latest-event-date').textContent = latest.date || 'Chưa có ngày';
+          latestCard.onclick = () => openCreateEventModalForCurrentSchool(latest.id);
+          latestCard.classList.remove('hidden');
+        } else {
+          latestCard.classList.add('hidden');
+        }
+      }
       if (!events.length) {
         container.innerHTML = `<p class="text-xs text-slate-400 italic">Chưa có chương trình nào...</p>`;
         return;
@@ -3223,9 +3933,52 @@
             <span class="text-xs font-bold text-sky-700">${ev.title}</span>
             <p class="text-[11px] text-slate-500 font-medium">Ngày: ${ev.date||'-'} | MC: ${ev.mc||'Chưa có'}</p>
           </div>
-          <button onclick="openCreateEventModalForCurrentSchool('${ev.id}')" class="px-3 py-1 bg-slate-100 hover:bg-slate-200 rounded-lg text-xs font-semibold">Sửa</button>
+          <div class="flex items-center gap-1.5">
+            <button onclick="openCreateEventModalForCurrentSchool('${ev.id}')" class="px-3 py-1 bg-slate-100 hover:bg-slate-200 rounded-lg text-xs font-semibold">Sửa</button>
+            <button onclick="deleteEventWithPolicy('${ev.id}')" class="px-3 py-1 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg text-xs font-semibold">Xóa</button>
+          </div>
         </div>
       `).join('');
+    }
+
+    function deleteCurrentEditingEvent() {
+      if (!editingEventId) return;
+      const ev = db.events.find(e => e.id === editingEventId);
+      if (!ev) return;
+      const pwd = prompt(`Nhập mật mã 8888 để xác nhận xóa chương trình "${ev.title || 'Chưa đặt tên'}":`);
+      if (pwd !== '8888') {
+        if (pwd !== null) alert('Mật mã không đúng! Không thể xóa chương trình.');
+        return;
+      }
+      db.events = db.events.filter(e => e.id !== editingEventId);
+      saveDatabaseToLocal();
+      closeModal('modal-create-event');
+      renderBranchEventsList(ev.schoolId, ev.branchId);
+      renderMasterTable();
+      renderQuickCalendar();
+    }
+
+    function deleteEventWithPolicy(evId) {
+      const ev = db.events.find(e => e.id === evId);
+      if (!ev) return;
+      const today = new Date().toISOString().slice(0, 10);
+      const isFuture = ev.date && ev.date > today;
+
+      if (isFuture) {
+        if (!confirm(`Bạn có chắc muốn xóa chương trình "${ev.title || 'Chưa đặt tên'}"?`)) return;
+      } else {
+        const pwd = prompt(`Chương trình "${ev.title || 'Chưa đặt tên'}" đã qua hoặc đang diễn ra. Nhập mật mã 8888 để xác nhận xóa:`);
+        if (pwd !== '8888') {
+          if (pwd !== null) alert('Mật mã không đúng! Không thể xóa chương trình cũ.');
+          return;
+        }
+      }
+
+      db.events = db.events.filter(e => e.id !== evId);
+      saveDatabaseToLocal();
+      renderBranchEventsList(ev.schoolId, ev.branchId);
+      renderMasterTable();
+      renderQuickCalendar();
     }
 
     // IMGBB PHOTO UPLOAD
@@ -3305,19 +4058,37 @@
 
     // ==================== EVENT MODAL ====================
     let editingEventId = null;
-      function updateEventDecorInfo() {
+      function syncEventSchoolAudio() {
+      const sch = db.schools.find(s => s.id === editingSchoolId);
+      const br = sch?.branches?.find(b => b.id === editingBranchId);
+      if (!br) return;
+      if (!br.facilities) br.facilities = {};
+      br.facilities.stageAudio = document.getElementById('event-school-audio-status')?.value || 'Không có';
+      saveDatabaseToLocal();
+    }
+
+    function syncEventStageFacility() {
+      const sch = db.schools.find(s => s.id === editingSchoolId);
+      const br = sch?.branches?.find(b => b.id === editingBranchId);
+      if (!br) return;
+      if (!br.facilities) br.facilities = {};
+      br.facilities.stageType = document.getElementById('event-decor-stage-type')?.value || 'Màn LED';
+      br.facilities.stageSize = document.getElementById('event-decor-stage-size')?.value || '';
+      saveDatabaseToLocal();
+      renderMasterTable();
+    }
+
+    function updateEventDecorInfo() {
       const sch = db.schools.find(s => s.id === editingSchoolId);
       const br = sch?.branches?.find(b => b.id === editingBranchId);
       const fac = br?.facilities || {};
       const checkinPhotos = br?.photos?.checkin || [];
 
       // 1. Backdrop / LED
-      const backdropEl = document.getElementById('event-decor-backdrop-info');
-      if (backdropEl) {
-        const sType = fac.stageType || 'Chưa cập nhật';
-        const sSize = fac.stageSize || 'Chưa có kích thước';
-        backdropEl.textContent = `${sType} — Kích thước: ${sSize}`;
-      }
+      const stageTypeEl = document.getElementById('event-decor-stage-type');
+      const stageSizeEl = document.getElementById('event-decor-stage-size');
+      if (stageTypeEl) stageTypeEl.value = fac.stageType || 'Màn LED';
+      if (stageSizeEl) stageSizeEl.value = fac.stageSize || '';
 
       // 2. Cánh gà
       const wingsVal = document.getElementById('event-decor-wings')?.value || 'Cánh gà mẫu chung';
@@ -3327,15 +4098,15 @@
         const curtainWings = fac.stageCurtainWingsCombo || 'Không';
         let html = `<div>• Chiều cao mái che: <b>${roofH}</b></div><div>• Cửa che led/Cánh gà: <b>${curtainWings}</b></div>`;
         if (wingsVal === 'Cánh gà mẫu riêng') {
-          html += `<div>• Kích thước cửa che led/cánh gà: <b>${fac.stageComboSize || 'Chưa cập nhật'}</b></div>`;
+          html += `<div>• Kích thước: <b>${fac.stageComboSize || 'Chưa cập nhật'}</b></div>`;
         }
         wingsEl.innerHTML = html;
       }
 
       // 3. Âm thanh
-      const audioEl = document.getElementById('event-decor-audio-info');
-      if (audioEl) {
-        audioEl.innerHTML = `• Âm thanh của trường: <b>${fac.stageAudio || 'Chưa cập nhật'}</b>`;
+      const schoolAudioEl = document.getElementById('event-school-audio-status');
+      if (schoolAudioEl) {
+        schoolAudioEl.value = fac.stageAudio || 'Không có';
       }
 
       // 4. Trải thảm sân khấu
@@ -3384,7 +4155,14 @@
     
       function syncDataWithAppsScript() {
         alert("Đã kết nối và đồng bộ dữ liệu với Google Sheet Apps Script!");
-        saveDatabaseToLocal();
+        const syncSch = db.schools.find(s => s.id === editingSchoolId);
+    const syncBr = syncSch?.branches?.find(b => b.id === editingBranchId);
+    if (syncBr) {
+      syncBr.classesCount = safeGetVal('event-branch-classes');
+      syncBr.studentsCount = safeGetVal('event-branch-students');
+      syncBr.classNaming = safeGetVal('event-branch-class-naming');
+    }
+    saveDatabaseToLocal();
       }
 
       function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
@@ -3484,6 +4262,14 @@
         // Luôn gán đúng ID trường và phân hiệu của event
         editingSchoolId = ev.schoolId;
         editingBranchId = ev.branchId;
+        const delBtn = document.getElementById('btn-delete-current-event');
+        if (delBtn) delBtn.classList.remove('hidden');
+        const lblEl = document.getElementById('event-modal-school-label');
+        if (lblEl) {
+          const sObj = db.schools.find(s => s.id === editingSchoolId);
+          const bObj = sObj?.branches?.find(b => b.id === editingBranchId);
+          lblEl.textContent = sObj ? `${sObj.name} — ${bObj?.name || 'Trường Chính'}` : '';
+        }
 
         safeSetVal('event-category', ev.category || 'Sự kiện');
         safeSetVal('event-sale-name', ev.sale || '');
@@ -3502,6 +4288,13 @@
         safeSetVal('event-ctv-sang', ev.ctv?.sang || 0);
         safeSetVal('event-ctv-chieu', ev.ctv?.chieu || 0);
         safeSetVal('event-ctv-toi', ev.ctv?.toi || 0);
+        safeSetVal('event-cook-staff', ev.cookStaff || 0);
+        safeSetVal('event-hr-notes', ev.hrNotes || '');
+        const evSch = db.schools.find(s => s.id === ev.schoolId);
+        const evBr = evSch?.branches?.find(b => b.id === ev.branchId);
+        safeSetVal('event-branch-classes', evBr?.classesCount || '');
+        safeSetVal('event-branch-students', evBr?.studentsCount || '');
+        safeSetVal('event-branch-class-naming', evBr?.classNaming || '');
         safeSetVal('event-media-quay', ev.mediaQuay || 'Không');
         safeSetVal('event-media-chup', ev.mediaChup || 'Không');
 
@@ -3639,6 +4432,8 @@
         chieu: safeGetVal('event-ctv-chieu', 0),
         toi: safeGetVal('event-ctv-toi', 0)
       },
+      cookStaff: safeGetVal('event-cook-staff', 0),
+      hrNotes: safeGetVal('event-hr-notes'),
       mediaQuay: safeGetVal('event-media-quay'),
       mediaChup: safeGetVal('event-media-chup'),
 
@@ -3695,6 +4490,13 @@
       db.events.push(evData);
     }
 
+    const syncSch = db.schools.find(s => s.id === editingSchoolId);
+    const syncBr = syncSch?.branches?.find(b => b.id === editingBranchId);
+    if (syncBr) {
+      syncBr.classesCount = safeGetVal('event-branch-classes');
+      syncBr.studentsCount = safeGetVal('event-branch-students');
+      syncBr.classNaming = safeGetVal('event-branch-class-naming');
+    }
     saveDatabaseToLocal();
     closeModal('modal-create-event');
     if (editingSchoolId && editingBranchId) renderBranchEventsList(editingSchoolId, editingBranchId);
@@ -3734,6 +4536,251 @@
     return str;
   }
   
+
+  function updateBranchFacilityInline(schId, brId, key, val) {
+    const sch = db.schools.find(s => s.id === schId);
+    const br = sch?.branches?.find(b => b.id === brId);
+    if (br) {
+      if (!br.facilities) br.facilities = {};
+      br.facilities[key] = val;
+      saveDatabaseToLocal();
+      renderMasterTable();
+    }
+  }
+
+  function renderDecorCellsHTML(ev, branch, schId, brId) {
+    const fac = branch?.facilities || {};
+    const backLedType = fac.stageType || 'Màn LED';
+    const backLedSize = fac.stageSize || '';
+    const isSchoolFrame = fac.checkinFrame === 'Của trường';
+    const checkinFrameSize = fac.checkinFrameSize || '';
+    const carpetChoice = ev.decorCarpet || 'Không trải';
+    let carpetAreaText = '';
+    if (carpetChoice === 'Trải mặt' || carpetChoice === 'Trải mặt + 1 line lên bậc') {
+      carpetAreaText = fac.stageArea ? `DT mặt: ${fac.stageArea}` : '';
+    } else if (carpetChoice === 'Trải cả bậc') {
+      carpetAreaText = fac.stageCarpetTotalArea ? `Tổng DT cả bậc: ${fac.stageCarpetTotalArea}` : '';
+    }
+    const stageNotes = fac.stageNotes || '';
+
+    return `
+      <td class="p-1.5 master-table-cell space-y-0.5">
+        <select onchange="updateBranchFacilityInline('${schId}', '${brId}', 'stageType', this.value)" class="w-full appearance-none bg-transparent font-semibold text-xs text-slate-800 cursor-pointer focus:outline-none">
+          <option value="Màn LED" ${backLedType==='Màn LED'?'selected':''}>Màn LED</option>
+          <option value="Backdrop" ${backLedType==='Backdrop'?'selected':''}>Backdrop</option>
+        </select>
+        <input type="text" value="${backLedSize}" onchange="updateBranchFacilityInline('${schId}', '${brId}', 'stageSize', this.value)" placeholder="Kích thước..." class="w-full bg-transparent text-[11px] font-semibold text-sky-600 border border-transparent hover:border-slate-300 rounded px-0.5">
+      </td>
+      <td class="p-1.5 master-table-cell space-y-0.5">
+        <select onchange="updateBranchFacilityInline('${schId}', '${brId}', 'checkinFrame', this.value)" class="w-full appearance-none bg-transparent font-semibold text-xs text-slate-800 cursor-pointer focus:outline-none">
+          <option value="Của ABA" ${!isSchoolFrame?'selected':''}>Khung ABA</option>
+          <option value="Của trường" ${isSchoolFrame?'selected':''}>Khung trường</option>
+        </select>
+        ${isSchoolFrame ? `<input type="text" value="${checkinFrameSize}" onchange="updateBranchFacilityInline('${schId}', '${brId}', 'checkinFrameSize', this.value)" placeholder="Kích thước..." class="w-full bg-transparent text-[11px] font-semibold text-sky-600 border border-transparent hover:border-slate-300 rounded px-0.5">` : ''}
+      </td>
+      <td class="p-1.5 master-table-cell space-y-1">
+        <select onchange="recordInlineEdit('${ev.id}', 'decorCarpet', this.value)" class="w-full appearance-none bg-transparent font-semibold text-xs text-slate-800 cursor-pointer focus:outline-none">
+          <option value="Không trải" ${carpetChoice==='Không trải'?'selected':''}>Không trải</option>
+          <option value="Trải mặt" ${carpetChoice==='Trải mặt'?'selected':''}>Trải mặt</option>
+          <option value="Trải mặt + 1 line lên bậc" ${carpetChoice==='Trải mặt + 1 line lên bậc'?'selected':''}>Trải mặt + 1 line lên bậc</option>
+          <option value="Trải cả bậc" ${carpetChoice==='Trải cả bậc'?'selected':''}>Trải cả bậc</option>
+        </select>
+        ${carpetAreaText ? `<div class="text-[11px] font-semibold text-sky-600">${carpetAreaText}</div>` : ''}
+        ${stageNotes ? `<textarea readonly rows="2" class="w-full bg-slate-50 border border-slate-200 rounded p-1 text-[11px] text-slate-700 resize leading-tight">${stageNotes}</textarea>` : ''}
+      </td>
+    `;
+  }
+
+  function updateBranchFieldInline(schId, brId, field, value) {
+    const sch = db.schools.find(s => s.id === schId);
+    const br = sch?.branches?.find(b => b.id === brId);
+    if (br) {
+      br[field] = value;
+      saveDatabaseToLocal();
+      renderMasterTable();
+    }
+  }
+
+    function renderOtherContacts(list) {
+      const container = document.getElementById('other-contacts-container');
+      if (!container) return;
+      container.innerHTML = '';
+      (list || []).forEach(item => addOtherContactRow(item));
+    }
+
+    function addOtherContactRow(data = {}) {
+      const container = document.getElementById('other-contacts-container');
+      if (!container) return;
+      const row = document.createElement('div');
+      row.className = 'other-contact-row flex flex-wrap md:flex-nowrap items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200 text-xs';
+      row.innerHTML = `
+        <input type="text" class="oc-name w-32 md:w-36 px-2 py-1.5 border rounded-lg bg-white" placeholder="Tên..." value="${data.name || ''}" onchange="markFormDirty()">
+        <input type="text" class="oc-role w-28 md:w-32 px-2 py-1.5 border rounded-lg bg-white" placeholder="Chức vụ..." value="${data.role || ''}" onchange="markFormDirty()">
+        <div class="flex items-center gap-1">
+          <input type="tel" class="oc-phone w-28 px-2 py-1.5 border rounded-lg bg-white" placeholder="SĐT..." value="${data.phone || ''}" onchange="markFormDirty()">
+          <button type="button" onclick="const p=this.previousElementSibling.value.trim(); if(p) window.location.href='tel:'+p;" title="Gọi nhanh" class="w-7 h-7 bg-emerald-500 hover:bg-emerald-600 text-white rounded-lg flex items-center justify-center flex-shrink-0">
+            <i class="fa-solid fa-phone text-[10px]"></i>
+          </button>
+        </div>
+        <input type="text" class="oc-note flex-1 min-w-[120px] px-2 py-1.5 border rounded-lg bg-white" placeholder="Ghi chú..." value="${data.note || ''}" onchange="markFormDirty()">
+        <button type="button" onclick="this.closest('.other-contact-row').remove(); markFormDirty();" title="Xóa" class="text-slate-400 hover:text-rose-600 p-1 flex-shrink-0">
+          <i class="fa-solid fa-trash-can text-xs"></i>
+        </button>
+      `;
+      container.appendChild(row);
+    }
+
+    function collectOtherContacts() {
+      return Array.from(document.querySelectorAll('#other-contacts-container .other-contact-row')).map(row => ({
+        name: row.querySelector('.oc-name')?.value?.trim() || '',
+        role: row.querySelector('.oc-role')?.value?.trim() || '',
+        phone: row.querySelector('.oc-phone')?.value?.trim() || '',
+        note: row.querySelector('.oc-note')?.value?.trim() || ''
+      })).filter(c => c.name || c.role || c.phone || c.note);
+    }
+
+    function renderSurveyList() {
+      const container = document.getElementById('survey-list-container');
+      if (!container) return;
+      const q = (document.getElementById('survey-search-input')?.value || '').trim().toLowerCase();
+      const sortedEvents = [...db.events].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+      const filtered = sortedEvents.filter(ev => {
+        const sch = db.schools.find(s => s.id === ev.schoolId);
+        const br = sch?.branches?.find(b => b.id === ev.branchId);
+        const text = `${sch?.name || ''} ${br?.name || ''} ${ev.title || ''}`.toLowerCase();
+        return !q || text.includes(q);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="col-span-full text-center p-8 text-xs text-slate-400 italic">Chưa có sự kiện nào để khảo sát...</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(ev => {
+        const sch = db.schools.find(s => s.id === ev.schoolId);
+        const br = sch?.branches?.find(b => b.id === ev.branchId);
+        return `
+          <div onclick="openSurveyDetailModal('${ev.schoolId}', '${ev.branchId}', '${ev.id}')" class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm hover:border-sky-400 active:scale-[0.99] cursor-pointer transition space-y-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="font-bold text-sm text-sky-800 leading-snug">${sch?.name || 'Trường'}</div>
+              <span class="px-2 py-0.5 rounded-lg bg-sky-50 text-sky-700 font-bold text-[10px] flex-shrink-0">${ev.date || 'Chưa có ngày'}</span>
+            </div>
+            <div class="text-xs font-semibold text-slate-600">${br?.name || 'Trường Chính'}${br?.oldName ? ` <span class="font-normal italic text-slate-400">(${br.oldName})</span>` : ''}</div>
+            <div class="text-[11px] text-slate-500 truncate">${ev.title || 'Chưa đặt tên chương trình'}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openSurveyDetailModal(schId, brId, evId) {
+      const sch = db.schools.find(s => s.id === schId);
+      const br = sch?.branches?.find(b => b.id === brId);
+      const ev = db.events.find(e => e.id === evId);
+      if (!sch || !br) return;
+
+      document.getElementById('survey-detail-title').textContent = `${sch.name} — ${br.name}`;
+      document.getElementById('survey-detail-subtitle').textContent = `${ev?.title || 'Chương trình'} (${ev?.date || 'Chưa có ngày'})`;
+
+      const p = sch.principal || {};
+      const vps = br.vicePrincipals || [];
+      const ocs = br.otherContacts || [];
+      const fac = br.facilities || {};
+
+      let contactsHtml = '';
+      if (p.name || p.phone) {
+        contactsHtml += `<div class="flex items-center justify-between bg-slate-50 p-2 rounded-xl border"><div><span class="font-bold text-slate-700">Hiệu trưởng:</span> ${p.name || '-'}</div>${p.phone ? `<a href="tel:${p.phone}" class="px-2.5 py-1 bg-emerald-500 text-white rounded-lg font-bold text-[11px]"><i class="fa-solid fa-phone mr-1"></i>${p.phone}</a>` : ''}</div>`;
+      }
+      vps.forEach((vp, i) => {
+        if (vp.name || vp.phone) {
+          contactsHtml += `<div class="flex items-center justify-between bg-slate-50 p-2 rounded-xl border"><div><span class="font-bold text-slate-700">Hiệu phó ${i + 1}:</span> ${vp.name || '-'}</div>${vp.phone ? `<a href="tel:${vp.phone}" class="px-2.5 py-1 bg-emerald-500 text-white rounded-lg font-bold text-[11px]"><i class="fa-solid fa-phone mr-1"></i>${vp.phone}</a>` : ''}</div>`;
+        }
+      });
+      ocs.forEach(oc => {
+        contactsHtml += `<div class="flex items-center justify-between bg-slate-50 p-2 rounded-xl border"><div><span class="font-bold text-slate-700">${oc.role || 'Liên hệ'}:</span> ${oc.name || '-'}${oc.note ? ` <span class="text-slate-400">(${oc.note})</span>` : ''}</div>${oc.phone ? `<a href="tel:${oc.phone}" class="px-2.5 py-1 bg-emerald-500 text-white rounded-lg font-bold text-[11px]"><i class="fa-solid fa-phone mr-1"></i>${oc.phone}</a>` : ''}</div>`;
+      });
+      if (!contactsHtml) contactsHtml = `<p class="text-slate-400 italic">Chưa có thông tin đầu mối liên hệ.</p>`;
+
+      document.getElementById('survey-detail-body').innerHTML = `
+        <div class="space-y-2">
+          <div class="font-bold text-sky-700 uppercase text-[11px] tracking-wider">1. Đầu Mối Liên Hệ</div>
+          ${contactsHtml}
+        </div>
+        <div class="space-y-1.5 pt-2 border-t">
+          <div class="font-bold text-sky-700 uppercase text-[11px] tracking-wider">2. Cơ Sở Vật Chất</div>
+          <div class="bg-slate-50 p-2.5 rounded-xl border space-y-1">
+            <div><b>Sân khấu:</b> ${fac.stageType || '-'} | KT: ${fac.stageSize || '-'} | Cửa/Cánh gà: ${fac.stageCurtainWingsCombo || 'Không'} ${fac.stageComboSize ? `(${fac.stageComboSize})` : ''}</div>
+            <div><b>Âm thanh:</b> ${fac.stageAudio || '-'} | <b>Nguồn điện:</b> ${fac.stagePower || '-'} | <b>Mái che SK:</b> ${fac.stageRoofHeight || '-'}</div>
+            <div><b>Thảm:</b> Thảm xịn: ${fac.stageCarpet || 'Không'} | DT SK: ${fac.stageArea || '-'} | Bậc: ${fac.stageSteps || '-'} | Tổng DT: ${fac.stageCarpetTotalArea || '-'}</div>
+            ${fac.stageNotes ? `<div><b>Ghi chú SK:</b> ${fac.stageNotes}</div>` : ''}
+          </div>
+          <div class="bg-slate-50 p-2.5 rounded-xl border space-y-1">
+            <div><b>Mái che sân trường:</b> ${fac.roofHas || 'Không'} ${fac.roofNotes ? `(${fac.roofNotes})` : ''}</div>
+            <div><b>Nhà thể chất:</b> ${fac.gymHas || 'Không'} ${fac.gymArea ? `| DT: ${fac.gymArea}` : ''}</div>
+            <div><b>Sân bóng:</b> ${fac.pitchHas || 'Không'} ${fac.pitchNotes ? `(${fac.pitchNotes})` : ''}</div>
+            <div><b>Check-in:</b> ${fac.checkinFrame || 'Của ABA'} ${fac.checkinFrameSize ? `(${fac.checkinFrameSize})` : ''} ${fac.checkinNotes ? `— ${fac.checkinNotes}` : ''}</div>
+            <div><b>Luộc bánh chưng:</b> ${fac.cookNotes || 'Chưa cập nhật'}</div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('btn-survey-edit-school').onclick = () => {
+        closeModal('modal-survey-detail');
+        openEditSchoolDetails(schId, brId);
+      };
+      openModal('modal-survey-detail');
+    }
+
+  // ==================== TABLE ZOOM (PINCH / CTRL+WHEEL / FLOATING BAR) ====================
+  let masterTableZoom = 1;
+  function setMasterZoom(val) {
+    masterTableZoom = Math.min(1.6, Math.max(0.5, Math.round(val * 100) / 100));
+    const tbl = document.getElementById('master-table-el');
+    const lbl = document.getElementById('master-zoom-label');
+    if (tbl) tbl.style.zoom = masterTableZoom;
+    if (lbl) lbl.textContent = Math.round(masterTableZoom * 100) + '%';
+  }
+  function adjustMasterZoom(delta) {
+    setMasterZoom(masterTableZoom + delta);
+  }
+
+  (function initMasterTableZoom() {
+    const scroller = document.getElementById('master-table-scroll');
+    if (!scroller) return;
+
+    // Desktop: Ctrl + Mouse Wheel
+    scroller.addEventListener('wheel', function(e) {
+      if (e.ctrlKey) {
+        e.preventDefault();
+        adjustMasterZoom(e.deltaY < 0 ? 0.05 : -0.05);
+      }
+    }, { passive: false });
+
+    // Mobile: 2-finger pinch-to-zoom
+    let initialPinchDist = null;
+    let initialZoom = 1;
+    scroller.addEventListener('touchstart', function(e) {
+      if (e.touches.length === 2) {
+        initialPinchDist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        initialZoom = masterTableZoom;
+      }
+    }, { passive: true });
+    scroller.addEventListener('touchmove', function(e) {
+      if (e.touches.length === 2 && initialPinchDist) {
+        e.preventDefault();
+        const dist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        setMasterZoom(initialZoom * (dist / initialPinchDist));
+      }
+    }, { passive: false });
+    scroller.addEventListener('touchend', function(e) {
+      if (e.touches.length < 2) initialPinchDist = null;
+    });
+  })();
 
   </script>
 </body>
