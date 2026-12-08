@@ -1873,8 +1873,9 @@
     }
 
     window.onload = function() {
+      const hasSavedDb = localStorage.getItem('aba_event_db') !== null;
       loadDatabaseFromLocal();
-      if (db.schools.length === 0) {
+      if (!hasSavedDb && db.schools.length === 0) {
         seedInitialMockData();
       }
       renderMasterTable();
