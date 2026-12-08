@@ -3725,20 +3725,20 @@
     }
 
     function deleteSchool(schId) {
-      showConfirmModal("Xóa Trường", "Bạn có chắc chắn muốn xóa toàn bộ thông tin trường này không?", function() {
+      const sch = db.schools.find(s => s.id === schId);
+      showAppPrompt(`Nhập mật mã 8888 để xác nhận xóa trường "${sch?.name || ''}":`, '', (pwd) => {
+        if (pwd !== '8888') {
+          showAppAlert('Mật mã không đúng! Không thể xóa trường.', 'error', 'Sai Mật Mã');
+          return;
+        }
         db.schools = db.schools.filter(s => s.id !== schId);
         db.events = db.events.filter(e => e.schoolId !== schId);
-        const syncSch = db.schools.find(s => s.id === editingSchoolId);
-    const syncBr = syncSch?.branches?.find(b => b.id === editingBranchId);
-    if (syncBr) {
-      syncBr.classesCount = safeGetVal('event-branch-classes');
-      syncBr.studentsCount = safeGetVal('event-branch-students');
-      syncBr.classNaming = safeGetVal('event-branch-class-naming');
-    }
-    saveDatabaseToLocal();
+        saveDatabaseToLocal();
         renderSchoolsList();
         renderMasterTable();
-      });
+        renderQuickCalendar();
+        showAppAlert('Đã xóa trường thành công!', 'success', 'Đã Xóa');
+      }, true);
     }
 
         function openEditSchoolDetails(schId, branchId) {
