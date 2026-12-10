@@ -863,13 +863,21 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <!-- 2.2 Mái che -->
           <div ondragover="event.preventDefault();this.classList.add('ring-2','ring-sky-400')" ondragleave="this.classList.remove('ring-2','ring-sky-400')" ondrop="dropFacilityPhoto(event, 'roof', 5)" class="border border-slate-200 p-4 rounded-xl space-y-3 bg-white text-xs transition">
-            <h4 class="font-bold text-sky-700 uppercase tracking-wider">B. Mái Che Sân Trường</h4>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <h4 class="font-bold text-sky-700 uppercase tracking-wider">B. Sân Trường</h4>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
               <div>
                 <label class="block font-semibold text-slate-600">Mái che?</label>
                 <select id="fac-roof-has" onchange="toggleConditionalField('fac-roof-area-wrap', this.value === 'Có'); markFormDirty();" class="w-full p-2 border rounded-lg">
                   <option value="Không">Không</option>
                   <option value="Có">Có</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-600">Đánh giá sơ bộ với số lượng HS</label>
+                <select id="fac-roof-capacity" onchange="markFormDirty()" class="w-full p-2 border rounded-lg">
+                  <option value="Rộng">Rộng</option>
+                  <option value="Vừa đủ">Vừa đủ</option>
+                  <option value="Không đủ chào cờ">Không đủ chào cờ</option>
                 </select>
               </div>
               <div id="fac-roof-area-wrap" class="hidden">
@@ -1144,6 +1152,19 @@
             <div class="col-span-1 md:col-span-4">
               <label class="block font-semibold text-slate-700 mb-1">Phụ trách Dự án</label>
               <input type="text" id="event-lead" class="w-full p-2 border rounded-xl">
+            </div>
+
+            <!-- Dòng 3: Địa điểm tổ chức -->
+            <div class="col-span-1 md:col-span-3">
+              <label class="block font-semibold text-slate-700 mb-1">Địa điểm tổ chức</label>
+              <select id="event-location-type" onchange="toggleConditionalField('event-location-address-wrap', this.value === 'Ngoài trường')" class="w-full p-2 border rounded-xl font-medium">
+                <option value="Tại trường">Tại trường</option>
+                <option value="Ngoài trường">Ngoài trường</option>
+              </select>
+            </div>
+            <div id="event-location-address-wrap" class="hidden col-span-1 md:col-span-9">
+              <label class="block font-semibold text-slate-700 mb-1">Địa chỉ / Vị trí tổ chức ngoài trường</label>
+              <input type="text" id="event-location-address" placeholder="Nhập địa chỉ địa điểm tổ chức..." class="w-full p-2 border rounded-xl">
             </div>
           </div>
         </div>
@@ -3833,6 +3854,7 @@
       safeSetVal('fac-stage-notes', fac.stageNotes);
 
       safeSetVal('fac-roof-has', fac.roofHas || 'Không');
+      safeSetVal('fac-roof-capacity', fac.roofCapacity || 'Rộng');
       safeSetVal('fac-roof-area', fac.roofArea);
       safeSetVal('fac-roof-notes', fac.roofNotes);
       toggleConditionalField('fac-roof-area-wrap', fac.roofHas === 'Có');
@@ -4037,6 +4059,7 @@
           stageCarpetTotalArea: document.getElementById('fac-stage-carpet-total-area').value,
           stageNotes: document.getElementById('fac-stage-notes').value,
           roofHas: document.getElementById('fac-roof-has').value,
+          roofCapacity: document.getElementById('fac-roof-capacity')?.value || 'Rộng',
           roofArea: document.getElementById('fac-roof-area').value,
           roofNotes: document.getElementById('fac-roof-notes').value,
           gymHas: document.getElementById('fac-gym-has').value,
@@ -4535,6 +4558,9 @@
         safeSetVal('event-title', ev.title || '');
         safeSetVal('event-sub-type', ev.subType || 'Lễ hội bánh chưng');
         safeSetVal('event-lead', ev.lead || '');
+        safeSetVal('event-location-type', ev.locationType || 'Tại trường');
+        safeSetVal('event-location-address', ev.locationAddress || '');
+        toggleConditionalField('event-location-address-wrap', ev.locationType === 'Ngoài trường');
         safeSetVal('event-mc', ev.mc || '');
         safeSetVal('event-mc-shift', ev.mcShift || 'Sáng');
         safeSetVal('event-decor-wings', ev.decorWings || 'Cánh gà mẫu chung');
@@ -4679,6 +4705,8 @@
       title: title,
       sale: safeGetVal('event-sale-name'),
       lead: safeGetVal('event-lead'),
+      locationType: safeGetVal('event-location-type') || 'Tại trường',
+      locationAddress: safeGetVal('event-location-address'),
       mc: safeGetVal('event-mc'),
       mcShift: safeGetVal('event-mc-shift'),
       decorWings: safeGetVal('event-decor-wings'),
