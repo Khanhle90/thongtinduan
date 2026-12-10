@@ -538,7 +538,7 @@
 
           <div class="grid grid-cols-12 gap-2 text-xs">
             <div class="col-span-3">
-              <label class="block font-semibold text-slate-600 mb-1">Số lượng HS</label>
+              <label class="block font-semibold text-slate-600 mb-1">Số HS</label>
               <input type="text" id="quick-branch-students" onchange="saveQuickBranchInfo()" placeholder="Vd: 800" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-xl bg-white">
             </div>
             <div class="col-span-3">
@@ -587,9 +587,15 @@
         </h4>
         <button onclick="closeModal('modal-add-branch-input')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <div>
-        <label class="block text-xs font-semibold text-slate-600 mb-1">Tên phân hiệu</label>
-        <input type="text" id="input-new-branch-name" placeholder="Vd: Phân hiệu 1, Phân hiệu Mỹ Đình..." class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-xs outline-none focus:ring-2 focus:ring-sky-500/30 font-medium">
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Tên phân hiệu *</label>
+          <input type="text" id="input-new-branch-name" placeholder="Vd: Phân hiệu 1, Phân hiệu Mỹ Đình..." class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-xs outline-none focus:ring-2 focus:ring-sky-500/30 font-medium">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Tên cũ (nếu có)</label>
+          <input type="text" id="input-new-branch-old-name" placeholder="Vd: Trường Tiểu học..." class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-xs outline-none focus:ring-2 focus:ring-sky-500/30 font-medium">
+        </div>
       </div>
       <div class="flex items-center justify-end gap-2 pt-2 border-t">
         <button onclick="closeModal('modal-add-branch-input')" class="px-3.5 py-1.5 border rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Hủy</button>
@@ -686,7 +692,7 @@
                 <input type="text" id="school-principal-hobby" onchange="markFormDirty()" class="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white">
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-slate-600">Màu thích</label>
+                <label class="block text-[11px] font-semibold text-slate-600">Màu yêu thích</label>
                 <input type="text" id="school-principal-color" onchange="markFormDirty()" class="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white">
               </div>
             </div>
@@ -719,7 +725,7 @@
               <input type="text" id="school-old-name" onchange="markFormDirty()" placeholder="Tên cũ của trường..." class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl">
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Địa chỉ phân hiệu</label>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Địa chỉ phân hiệu / trường chính</label>
               <input type="text" id="school-address" onchange="markFormDirty()" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl">
             </div>
             <div class="md:col-span-2">
@@ -759,13 +765,14 @@
         </div>
 
         <div id="sec-body-facilities" class="space-y-5">
-          <div class="border border-slate-200 p-4 rounded-xl space-y-3 bg-white">
-            <h4 class="font-bold text-sky-700 text-xs uppercase tracking-wider">A. Sân Khấu</h4>
+            <div ondragover="event.preventDefault();this.classList.add('ring-2','ring-sky-400')" ondragleave="this.classList.remove('ring-2','ring-sky-400')" ondrop="dropFacilityPhoto(event, 'stage', 10)" class="border border-slate-200 p-4 rounded-xl space-y-3 bg-white transition">
+              <h4 class="font-bold text-sky-700 text-xs uppercase tracking-wider">A. Sân Khấu</h4>
             <!-- Dòng 1: Loại màn, Kích thước -->
             <div class="grid grid-cols-2 gap-3 text-xs">
               <div>
-                <label class="block font-semibold text-slate-600">Loại màn</label>
+                <label class="block font-semibold text-slate-600">Màn led/backdrop</label>
                 <select id="fac-stage-type" onchange="markFormDirty()" class="w-full p-2 border rounded-lg">
+                  <option value="Không có">Không có</option>
                   <option value="Màn LED">Màn LED</option>
                   <option value="Backdrop">Backdrop</option>
                 </select>
@@ -855,7 +862,7 @@
           <!-- 2.2 & 2.3 Mái che & Nhà thể chất -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <!-- 2.2 Mái che -->
-          <div class="border border-slate-200 p-4 rounded-xl space-y-3 bg-white text-xs">
+          <div ondragover="event.preventDefault();this.classList.add('ring-2','ring-sky-400')" ondragleave="this.classList.remove('ring-2','ring-sky-400')" ondrop="dropFacilityPhoto(event, 'roof', 5)" class="border border-slate-200 p-4 rounded-xl space-y-3 bg-white text-xs transition">
             <h4 class="font-bold text-sky-700 uppercase tracking-wider">B. Mái Che Sân Trường</h4>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
               <div>
@@ -887,7 +894,7 @@
           </div>
 
           <!-- 2.3 Nhà thể chất -->
-          <div class="border border-slate-200 p-4 rounded-xl space-y-3 bg-white text-xs">
+          <div ondragover="event.preventDefault();this.classList.add('ring-2','ring-sky-400')" ondragleave="this.classList.remove('ring-2','ring-sky-400')" ondrop="dropFacilityPhoto(event, 'gym', 5)" class="border border-slate-200 p-4 rounded-xl space-y-3 bg-white text-xs transition">
             <h4 class="font-bold text-sky-700 uppercase tracking-wider">C. Nhà Thể Chất</h4>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
               <div>
@@ -949,7 +956,7 @@
 
           <!-- 2.4 Sân bóng & Checkin & Luộc bánh chưng -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-            <div class="border border-slate-200 p-4 rounded-xl space-y-2 bg-white">
+            <div ondragover="event.preventDefault();this.classList.add('ring-2','ring-sky-400')" ondragleave="this.classList.remove('ring-2','ring-sky-400')" ondrop="dropFacilityPhoto(event, 'pitch', 5)" class="border border-slate-200 p-4 rounded-xl space-y-2 bg-white transition">
               <h4 class="font-bold text-sky-700 uppercase">D. Sân Bóng</h4>
               <div>
                 <label class="block text-slate-600">Có sân bóng?</label>
@@ -969,7 +976,7 @@
               </div>
             </div>
 
-            <div class="border border-slate-200 p-4 rounded-xl space-y-2 bg-white">
+            <div ondragover="event.preventDefault();this.classList.add('ring-2','ring-sky-400')" ondragleave="this.classList.remove('ring-2','ring-sky-400')" ondrop="dropFacilityPhoto(event, 'checkin', 5)" class="border border-slate-200 p-4 rounded-xl space-y-2 bg-white transition">
               <h4 class="font-bold text-sky-700 uppercase">E. Khu Vực Check-in</h4>
               <div>
                 <label class="block text-slate-600">Khung check in</label>
@@ -993,7 +1000,7 @@
               </div>
             </div>
 
-            <div class="border border-slate-200 p-4 rounded-xl space-y-2 bg-white">
+            <div ondragover="event.preventDefault();this.classList.add('ring-2','ring-sky-400')" ondragleave="this.classList.remove('ring-2','ring-sky-400')" ondrop="dropFacilityPhoto(event, 'cook', 5)" class="border border-slate-200 p-4 rounded-xl space-y-2 bg-white transition">
               <h4 class="font-bold text-sky-700 uppercase">F. Vị Trí Luộc Bánh Chưng</h4>
               <div>
                 <label class="block text-slate-600">Ghi chú vị trí</label>
@@ -1155,6 +1162,7 @@
               <div>
                 <label class="block font-semibold text-slate-700 mb-1">Ca làm</label>
                 <select id="event-mc-shift" class="w-24 p-1.5 border rounded-xl font-semibold bg-white">
+                  <option value="Cả ngày">Cả ngày</option>
                   <option value="Sáng">Sáng</option>
                   <option value="Chiều">Chiều</option>
                   <option value="Tối">Tối</option>
@@ -1309,6 +1317,7 @@
                   <label class="block text-[11px] font-semibold text-slate-600 mb-1">Backdrop / LED</label>
                   <div class="grid grid-cols-2 gap-2">
                     <select id="event-decor-stage-type" onchange="syncEventStageFacility()" class="w-full p-2 border rounded-lg bg-white text-xs font-medium">
+                      <option value="Không có">Không có</option>
                       <option value="Màn LED">Màn LED</option>
                       <option value="Backdrop">Backdrop</option>
                     </select>
@@ -1533,7 +1542,7 @@
           
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <!-- 1. ẢNH LAYOUT -->
-            <div class="space-y-2 bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <div ondragover="event.preventDefault();this.classList.add('ring-2','ring-sky-400')" ondragleave="this.classList.remove('ring-2','ring-sky-400')" ondrop="dropEventModalFile(event, 'layout')" class="space-y-2 bg-slate-50 p-3 rounded-xl border border-slate-200 transition">
               <label class="block font-bold text-slate-700">1. Ảnh Layout</label>
               <div class="flex items-center gap-2">
                 <input type="file" id="event-layout-files" multiple accept="image/*" onchange="handleEventPhotoUpload(event, 'layout')" class="hidden">
@@ -1545,7 +1554,7 @@
             </div>
 
             <!-- 2. CÁC HẠNG MỤC THIẾT KẾ -->
-            <div class="space-y-2 bg-purple-50/40 p-3 rounded-xl border border-purple-200">
+            <div ondragover="event.preventDefault();this.classList.add('ring-2','ring-sky-400')" ondragleave="this.classList.remove('ring-2','ring-sky-400')" ondrop="dropEventModalFile(event, 'design')" class="space-y-2 bg-purple-50/40 p-3 rounded-xl border border-purple-200 transition">
               <label class="block font-bold text-purple-900">2. Các Hạng Mục Thiết Kế</label>
               <div class="flex items-center gap-2">
                 <input type="file" id="event-design-files" multiple accept="image/*" onchange="handleEventPhotoUpload(event, 'design')" class="hidden">
@@ -1561,7 +1570,7 @@
             </div>
 
             <!-- 3. FILE CHƯƠNG TRÌNH GẮN LINK DRIVE -->
-            <div class="space-y-2 bg-emerald-50/40 p-3 rounded-xl border border-emerald-200">
+            <div ondragover="event.preventDefault();this.classList.add('ring-2','ring-sky-400')" ondragleave="this.classList.remove('ring-2','ring-sky-400')" ondrop="dropEventModalFile(event, 'program')" class="space-y-2 bg-emerald-50/40 p-3 rounded-xl border border-emerald-200 transition">
               <label class="block font-bold text-emerald-900">3. File Chương Trình</label>
               <div class="flex items-center gap-2">
                 <input type="file" id="event-program-file" onchange="handleProgramFileSelect(event)" class="hidden">
@@ -2664,6 +2673,7 @@
             row1HTML += `
               <th colspan="3" class="p-1.5 text-center bg-slate-200/70 border-b border-r border-slate-300">TRẠI & CỔNG HƠI</th>
               <th colspan="3" class="p-1.5 text-center bg-amber-100/80 border-b border-r border-slate-300 text-amber-900">TRANG TRÍ</th>
+              <th rowspan="2" class="p-2.5 min-w-[150px] border-b border-slate-200">Vị trí luộc bánh</th>
             `;
             row2HTML += `
               <th class="p-2.5 min-w-[130px] border-b border-slate-200">Loại Trại</th>
@@ -2775,12 +2785,12 @@
             </div>
             <div class="text-[11px] text-slate-500 font-medium">(Âm: 15/01)</div>
           </td>
-          <td class="p-2 sticky-col-2 master-table-cell font-bold cursor-pointer hover:bg-sky-100/70 rounded transition" onclick="openEditSchoolDetails('${currentSchId}', '${currentBrId}')" title="Nhấp để mở bảng thông tin trường & phân hiệu">
-            <div class="text-sky-800 leading-snug hover:underline">
+          <td class="p-2 sticky-col-2 master-table-cell cursor-pointer hover:bg-sky-100/70 rounded transition" onclick="openEditSchoolDetails('${currentSchId}', '${currentBrId}')" title="Nhấp để mở bảng thông tin trường & phân hiệu">
+            <div class="text-xs md:text-[13px] font-bold text-sky-800 leading-snug hover:underline">
               <span>${schName}</span>
             </div>
-            <div class="text-[11px] text-slate-500 font-semibold">${brName}</div>
-            ${branch?.oldName ? `<div class="text-[11px] text-slate-500 font-normal italic">(${branch.oldName})</div>` : ''}
+            <div class="text-[10px] text-slate-500 font-semibold">${brName}</div>
+            ${branch?.oldName ? `<div class="text-[10px] text-slate-400 font-normal italic">(${branch.oldName})</div>` : ''}
           </td>
 
           <td class="p-2 sticky-col-1 master-table-cell">
@@ -2851,6 +2861,7 @@
                   <textarea onchange="recordInlineEdit('${ev.id}', 'mc', this.value)" onfocus="this.style.height='auto';this.style.height=this.scrollHeight+'px'" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'" placeholder="Tên MC..." rows="${Math.max(1, Math.ceil((ev.mc||'').length / 9))}" class="w-full min-w-[70px] bg-transparent border border-transparent hover:border-slate-300 focus:border-sky-500 rounded px-1 text-xs font-semibold text-slate-800 resize-none overflow-hidden leading-tight">${ev.mc||''}</textarea>
                   <div class="text-[10px] text-slate-500 px-1 flex items-center gap-0.5">Ca:
                     <select onchange="recordInlineEdit('${ev.id}', 'mcShift', this.value)" class="appearance-none bg-transparent font-semibold text-sky-700 cursor-pointer focus:outline-none">
+                      <option value="Cả ngày" ${ev.mcShift==='Cả ngày'?'selected':''}>Cả ngày</option>
                       <option value="Sáng" ${(ev.mcShift||'Sáng')==='Sáng'?'selected':''}>Sáng</option>
                       <option value="Chiều" ${ev.mcShift==='Chiều'?'selected':''}>Chiều</option>
                       <option value="Tối" ${ev.mcShift==='Tối'?'selected':''}>Tối</option>
@@ -3002,6 +3013,7 @@
                   <textarea onchange="recordInlineEdit('${ev.id}', 'mc', this.value)" onfocus="this.style.height='auto';this.style.height=this.scrollHeight+'px'" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'" placeholder="Tên MC..." rows="${Math.max(1, Math.ceil((ev.mc||'').length / 9))}" class="w-full min-w-[70px] bg-transparent border border-transparent hover:border-slate-300 focus:border-sky-500 rounded px-1 text-xs font-semibold text-slate-800 resize-none overflow-hidden leading-tight">${ev.mc||''}</textarea>
                   <div class="text-[10px] text-slate-500 px-1 flex items-center gap-0.5">Ca:
                     <select onchange="recordInlineEdit('${ev.id}', 'mcShift', this.value)" class="appearance-none bg-transparent font-semibold text-sky-700 cursor-pointer focus:outline-none">
+                      <option value="Cả ngày" ${ev.mcShift==='Cả ngày'?'selected':''}>Cả ngày</option>
                       <option value="Sáng" ${(ev.mcShift||'Sáng')==='Sáng'?'selected':''}>Sáng</option>
                       <option value="Chiều" ${ev.mcShift==='Chiều'?'selected':''}>Chiều</option>
                       <option value="Tối" ${ev.mcShift==='Tối'?'selected':''}>Tối</option>
@@ -3030,7 +3042,7 @@
           }
 
           if (masterColFilter === 'all' || masterColFilter === 'setup') {
-            bodyHTML += `<td class="p-2 text-center master-table-cell font-semibold">${layoutFileLabel}</td>`;
+            bodyHTML += `<td ondragover="event.preventDefault();this.classList.add('ring-2','ring-sky-400','bg-sky-50/40')" ondragleave="this.classList.remove('ring-2','ring-sky-400','bg-sky-50/40')" ondrop="dropTableCellFile(event, '${ev.id}', 'layout')" class="p-2 text-center master-table-cell font-semibold transition">${layoutFileLabel}</td>`;
             if (masterColFilter === 'setup') {
               const fac = branch?.facilities || {};
               const backLedType = fac.stageType || 'Chưa cập nhật';
@@ -3061,6 +3073,9 @@
                   <input type="text" value="${ev.airGate||''}" onchange="recordInlineEdit('${ev.id}', 'airGate', this.value)" placeholder="Cổng hơi..." class="w-full bg-transparent border border-transparent hover:border-slate-300 focus:border-sky-500 rounded px-1 text-xs">
                 </td>
                 ${renderDecorCellsHTML(ev, branch, currentSchId, currentBrId)}
+                <td class="p-1.5 master-table-cell min-w-[150px]">
+                  <textarea onchange="updateBranchFacilityInline('${currentSchId}', '${currentBrId}', 'cookNotes', this.value)" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'" placeholder="Vị trí luộc bánh..." rows="2" class="w-full bg-white border border-slate-300 hover:border-sky-400 focus:border-sky-500 rounded-lg p-1.5 text-xs font-medium whitespace-pre-line resize-y leading-tight shadow-sm">${branch?.facilities?.cookNotes || ''}</textarea>
+                </td>
               `;
             }
           }
@@ -3071,8 +3086,8 @@
                 ? `<span class="text-purple-600 font-bold hover:underline cursor-pointer" onclick="openLightboxFromUrls(${JSON.stringify(ev.photos.design).replace(/"/g, '&quot;')})"><i class="fa-solid fa-image mr-1"></i>Xem ảnh</span>`
                 : `<span class="text-slate-400 italic">Chưa có</span>`;
               const designLinkLabel = ev.designLink
-                ? `<a href="${ev.designLink}" target="_blank" class="text-sky-600 font-bold hover:underline inline-flex items-center gap-1"><i class="fa-solid fa-link"></i>Xem file</a>`
-                : `<span class="text-slate-400 italic">Chưa có</span>`;
+                ? `<div class="inline-flex items-center gap-1.5"><a href="${ev.designLink}" target="_blank" class="text-sky-600 font-bold hover:underline inline-flex items-center gap-1"><i class="fa-solid fa-link"></i>Xem file</a><button type="button" onclick="editDesignLinkInline('${ev.id}')" title="Sửa link" class="text-slate-400 hover:text-sky-600 p-0.5"><i class="fa-solid fa-pen text-[10px]"></i></button></div>`
+                : `<span onclick="editDesignLinkInline('${ev.id}')" class="text-slate-400 hover:text-sky-600 italic cursor-pointer" title="Ấn để gắn link thiết kế">Chưa có</span>`;
               const oldDesignEvents = db.events
                 .filter(e => e.schoolId === ev.schoolId && e.branchId === ev.branchId && e.id !== ev.id)
                 .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
@@ -3087,19 +3102,19 @@
 
               bodyHTML += `
                 ${renderDecorCellsHTML(ev, branch, currentSchId, currentBrId, false)}
-                <td class="p-2 text-center master-table-cell font-semibold">${layoutFileLabel}</td>
-                <td class="p-2 text-center master-table-cell font-medium">${designPhotoLabel}</td>
+                <td ondragover="event.preventDefault();this.classList.add('ring-2','ring-sky-400','bg-sky-50/40')" ondragleave="this.classList.remove('ring-2','ring-sky-400','bg-sky-50/40')" ondrop="dropTableCellFile(event, '${ev.id}', 'layout')" class="p-2 text-center master-table-cell font-semibold transition">${layoutFileLabel}</td>
+                <td ondragover="event.preventDefault();this.classList.add('ring-2','ring-sky-400','bg-sky-50/40')" ondragleave="this.classList.remove('ring-2','ring-sky-400','bg-sky-50/40')" ondrop="dropTableCellFile(event, '${ev.id}', 'design')" class="p-2 text-center master-table-cell font-medium transition">${designPhotoLabel}</td>
                 <td class="p-2 text-center master-table-cell font-medium">${designLinkLabel}</td>
                 <td class="p-2 master-table-cell space-y-1">${oldDesignHTML}</td>
-                <td class="p-2 text-center master-table-cell font-semibold">${programFileLabel}</td>
+                <td ondragover="event.preventDefault();this.classList.add('ring-2','ring-sky-400','bg-sky-50/40')" ondragleave="this.classList.remove('ring-2','ring-sky-400','bg-sky-50/40')" ondrop="dropTableCellFile(event, '${ev.id}', 'program')" class="p-2 text-center master-table-cell font-semibold transition">${programFileLabel}</td>
               `;
             } else {
               const designFileLabel = ev.photos?.design?.length
                 ? `<span class="text-purple-600 font-bold hover:underline cursor-pointer" onclick="openLightboxFromUrls(${JSON.stringify(ev.photos.design).replace(/"/g, '&quot;')})"><i class="fa-solid fa-palette mr-1"></i>Xem (${ev.photos.design.length})</span>`
                 : `<span class="text-slate-400 italic">Chưa có</span>`;
               bodyHTML += `
-                <td class="p-2 text-center master-table-cell font-medium">${designFileLabel}</td>
-                <td class="p-2 text-center master-table-cell font-semibold">${programFileLabel}</td>
+                <td ondragover="event.preventDefault();this.classList.add('ring-2','ring-sky-400','bg-sky-50/40')" ondragleave="this.classList.remove('ring-2','ring-sky-400','bg-sky-50/40')" ondrop="dropTableCellFile(event, '${ev.id}', 'design')" class="p-2 text-center master-table-cell font-medium transition">${designFileLabel}</td>
+                <td ondragover="event.preventDefault();this.classList.add('ring-2','ring-sky-400','bg-sky-50/40')" ondragleave="this.classList.remove('ring-2','ring-sky-400','bg-sky-50/40')" ondrop="dropTableCellFile(event, '${ev.id}', 'program')" class="p-2 text-center master-table-cell font-semibold transition">${programFileLabel}</td>
               `;
             }
           }
@@ -3368,7 +3383,7 @@
       const selectEl = document.getElementById('quick-branch-select');
       if (!selectEl || !selectedQuickSchoolObj) return;
       selectEl.innerHTML = (selectedQuickSchoolObj.branches || []).map(br =>
-        `<option value="${br.id}" ${br.id === selectedBrId ? 'selected' : ''}>${br.name}${br.isMain ? ' (Trường chính)' : ''}${br.oldName ? ` (${br.oldName})` : ''}</option>`
+        `<option value="${br.id}" ${br.id === selectedBrId ? 'selected' : ''}>${br.name}${br.oldName ? ` (${br.oldName})` : ''}</option>`
       ).join('');
       loadQuickBranchInfo();
     }
@@ -3476,34 +3491,32 @@
     function openAddBranchModalInCreation() {
       addBranchContext = 'create_school';
       document.getElementById('input-new-branch-name').value = '';
+      document.getElementById('input-new-branch-old-name').value = '';
       openModal('modal-add-branch-input');
     }
 
     function openAddBranchModalInQuickBooking() {
-      if (!selectedQuickSchoolObj) { alert("Vui lòng chọn hoặc tạo tên trường trước!"); return; }
+      if (!selectedQuickSchoolObj) { showAppAlert("Vui lòng chọn hoặc tạo tên trường trước!", "error", "Chưa Chọn Trường"); return; }
       addBranchContext = 'quick_booking';
       document.getElementById('input-new-branch-name').value = '';
+      document.getElementById('input-new-branch-old-name').value = '';
       openModal('modal-add-branch-input');
     }
 
     function confirmAddNewBranchFromModal() {
       const name = document.getElementById('input-new-branch-name').value.trim();
-      if (!name) { alert("Vui lòng nhập tên phân hiệu!"); return; }
+      const oldName = document.getElementById('input-new-branch-old-name').value.trim();
+      if (!name) { showAppAlert("Vui lòng nhập tên phân hiệu!", "error", "Thiếu Thông Tin"); return; }
 
+      const newBr = { id: 'br_' + Date.now(), name: name, oldName: oldName, isMain: false, vicePrincipals: [], otherContacts: [], facilities: {}, photos: { stage:[], roof:[], gym:[], pitch:[], checkin:[], cook:[] } };
       if (addBranchContext === 'create_school') {
-        tempBranchCards.push({ id: 'br_' + Date.now(), name: name, isMain: false });
+        tempBranchCards.push(newBr);
         renderStackedBranchCards();
       } else if (addBranchContext === 'quick_booking') {
-        selectedQuickSchoolObj.branches.push({ id: 'br_' + Date.now(), name: name, isMain: false });
-        const syncSch = db.schools.find(s => s.id === editingSchoolId);
-    const syncBr = syncSch?.branches?.find(b => b.id === editingBranchId);
-    if (syncBr) {
-      syncBr.classesCount = safeGetVal('event-branch-classes');
-      syncBr.studentsCount = safeGetVal('event-branch-students');
-      syncBr.classNaming = safeGetVal('event-branch-class-naming');
-    }
-    saveDatabaseToLocal();
-        renderQuickBookingBranchesList();
+        selectedQuickSchoolObj.branches.push(newBr);
+        saveDatabaseToLocal();
+        renderSchoolsList();
+        renderQuickBookingBranchesList(newBr.id);
       }
 
       closeModal('modal-add-branch-input');
@@ -3528,9 +3541,12 @@
 
       container.innerHTML = filtered.map(sch => `
         <div class="glass-card rounded-2xl p-4 border border-slate-200/80 shadow-md hover:shadow-lg transition space-y-3">
-          <div class="flex items-start justify-between">
-            <h3 onclick="openSchoolOverviewModal('${sch.id}')" class="font-bold text-slate-800 text-sm leading-snug cursor-pointer hover:text-sky-700 hover:underline">${sch.name}</h3>
-            <button onclick="deleteSchool('${sch.id}')" title="Xóa trường" class="text-slate-400 hover:text-rose-600 p-1"><i class="fa-solid fa-trash-can text-xs"></i></button>
+          <div class="flex items-start justify-between gap-2">
+            <h3 onclick="openSchoolOverviewModal('${sch.id}')" class="font-bold text-slate-800 text-sm leading-snug cursor-pointer hover:text-sky-700 hover:underline flex-1">${sch.name}</h3>
+            <div class="flex items-center gap-0.5 flex-shrink-0">
+              <button onclick="renameSchool('${sch.id}', event)" title="Sửa tên trường" class="text-slate-400 hover:text-sky-600 p-1"><i class="fa-solid fa-pen text-xs"></i></button>
+              <button onclick="deleteSchool('${sch.id}')" title="Xóa trường" class="text-slate-400 hover:text-rose-600 p-1"><i class="fa-solid fa-trash-can text-xs"></i></button>
+            </div>
           </div>
           <div class="space-y-1.5 pt-1">
             <div class="flex items-center justify-between">
@@ -3552,6 +3568,21 @@
           </div>
         </div>
       `).join('');
+    }
+
+    function renameSchool(schId, e) {
+      if (e) e.stopPropagation();
+      const sch = db.schools.find(s => s.id === schId);
+      if (!sch) return;
+      showAppPrompt('Sửa tên trường:', sch.name, (newName) => {
+        if (!newName || !newName.trim()) return;
+        sch.name = newName.trim();
+        saveDatabaseToLocal();
+        renderSchoolsList();
+        renderMasterTable();
+        renderQuickCalendar();
+        if (activeTab === 'survey') renderSurveyList();
+      });
     }
 
     function openSchoolOverviewModal(schId) {
@@ -4070,7 +4101,7 @@
           </div>
           <div class="flex items-center gap-2">
             <div class="flex-1">
-              <label class="block text-[11px] font-semibold text-slate-600">Màu thích</label>
+              <label class="block text-[11px] font-semibold text-slate-600">Màu yêu thích</label>
               <input type="text" value="${vp.color||''}" class="vp-field-color w-full px-3 py-1 text-xs border rounded-lg bg-white" onchange="markFormDirty()">
             </div>
             ${i > 0 ? `<button type="button" onclick="this.closest('.grid').remove(); markFormDirty();" class="mt-4 text-rose-500 hover:text-rose-700 p-1"><i class="fa-solid fa-trash-can"></i></button>` : ''}
@@ -4794,6 +4825,7 @@
     return `
       <td class="p-1.5 master-table-cell space-y-0.5">
         <select onchange="updateBranchFacilityInline('${schId}', '${brId}', 'stageType', this.value)" class="w-full appearance-none bg-transparent font-semibold text-xs text-slate-800 cursor-pointer focus:outline-none">
+          <option value="Không có" ${backLedType==='Không có'?'selected':''}>Không có</option>
           <option value="Màn LED" ${backLedType==='Màn LED'?'selected':''}>Màn LED</option>
           <option value="Backdrop" ${backLedType==='Backdrop'?'selected':''}>Backdrop</option>
         </select>
@@ -5066,6 +5098,143 @@
         }
       }
     }
+
+  function editDesignLinkInline(evId) {
+    const ev = db.events.find(x => x.id === evId);
+    if (!ev) return;
+    showAppPrompt('Gắn link file thiết kế:', ev.designLink || '', (val) => {
+      ev.designLink = (val || '').trim();
+      saveDatabaseToLocal();
+      renderMasterTable();
+    });
+  }
+
+  function dropFacilityPhoto(e, cat, maxCount) {
+    e.preventDefault();
+    e.currentTarget.classList.remove('ring-2', 'ring-sky-400', 'bg-sky-50/40');
+    if (e.dataTransfer?.files?.length) {
+      handleImageUpload({ target: { files: e.dataTransfer.files } }, cat, maxCount);
+    }
+  }
+
+  function dropEventModalFile(e, type) {
+    e.preventDefault();
+    e.currentTarget.classList.remove('ring-2', 'ring-sky-400', 'bg-sky-50/40');
+    if (!e.dataTransfer?.files?.length) return;
+    if (type === 'program') {
+      handleProgramFileUpload({ target: { files: e.dataTransfer.files } });
+    } else {
+      handleEventPhotoUpload({ target: { files: e.dataTransfer.files } }, type);
+    }
+  }
+
+  function compressImageFile(file, maxWidth = 1280, quality = 0.72) {
+    return new Promise((resolve) => {
+      if (!file.type || !file.type.startsWith('image/')) { resolve(file); return; }
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        let w = img.width, h = img.height;
+        if (w > maxWidth) {
+          h = Math.round((h * maxWidth) / w);
+          w = maxWidth;
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        canvas.toBlob((blob) => {
+          resolve(blob || file);
+        }, 'image/jpeg', quality);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
+      img.src = url;
+    });
+  }
+
+  window.addEventListener('dragover', e => e.preventDefault());
+  window.addEventListener('drop', e => e.preventDefault());
+
+  async function dropTableCellFile(e, evId, type) {
+    e.preventDefault();
+    e.stopPropagation();
+    const cell = e.currentTarget;
+    cell.classList.remove('ring-2', 'ring-sky-400', 'bg-sky-50/40');
+    const files = e.dataTransfer?.files;
+    if (!files || !files.length) return;
+    const ev = db.events.find(x => x.id === evId);
+    if (!ev) return;
+
+    const origHTML = cell.innerHTML;
+    cell.innerHTML = `<span class="text-[11px] text-sky-600 font-bold"><i class="fa-solid fa-spinner fa-spin mr-1"></i>Đang tải...</span>`;
+
+    if (type === 'program') {
+      const file = files[0];
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (!ev.files) ev.files = {};
+        ev.files.programName = file.name;
+        ev.files.programUrl = reader.result;
+        masterTableDirty = true;
+        updateMasterToolbar();
+        saveDatabaseToLocal();
+        renderMasterTable();
+      };
+      reader.readAsDataURL(file);
+    } else {
+      if (!ev.photos) ev.photos = { layout: [], design: [] };
+      if (!Array.isArray(ev.photos[type])) ev.photos[type] = [];
+      try {
+        for (const rawFile of Array.from(files)) {
+          const file = (type === 'layout') ? rawFile : await compressImageFile(rawFile);
+          try {
+            const formData = new FormData();
+            formData.append('image', file);
+            const res = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, {
+              method: 'POST',
+              body: formData
+            });
+            const data = await res.json();
+            if (data?.success && data?.data?.url) {
+              ev.photos[type].push(data.data.url);
+            } else {
+              throw new Error('ImgBB failed');
+            }
+          } catch (err) {
+            console.warn('ImgBB lỗi, chuyển sang tải lên Google Drive:', err);
+            const b64Full = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(file); });
+            const base64Data = b64Full.split(',')[1];
+            try {
+              const gasRes = await fetch(GOOGLE_APPS_SCRIPT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({
+                  action: 'uploadProgramFile',
+                  eventTitle: `${ev.title || 'Anh'} - ${type}`,
+                  fileName: rawFile.name || `${type}_${Date.now()}.jpg`,
+                  mimeType: file.type || 'image/jpeg',
+                  base64: base64Data
+                })
+              });
+              const gasData = await gasRes.json();
+              if (gasData?.success && gasData?.fileId) {
+                ev.photos[type].push(`https://lh3.googleusercontent.com/d/${gasData.fileId}`);
+              }
+            } catch (gasErr) {
+              console.error('Lỗi tải lên Google Drive:', gasErr);
+            }
+          }
+        }
+        masterTableDirty = true;
+        updateMasterToolbar();
+        saveDatabaseToLocal();
+      } finally {
+        renderMasterTable();
+      }
+    }
+  }
 
   // ==================== TABLE ZOOM (PINCH / CTRL+WHEEL / FLOATING BAR) ====================
   let masterTableZoom = 1;
